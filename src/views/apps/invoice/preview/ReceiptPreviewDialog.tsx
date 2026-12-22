@@ -140,7 +140,7 @@ const ReceiptPreviewDialog = ({ open, receiptNumber, onClose }: ReceiptPreviewDi
       setZnsStatus(null)
       setCancelStatus(null)
       setCancelDialogOpen(false)
-      
+
 return
     }
 
@@ -160,7 +160,7 @@ return
       if (response.data?.isSuccess) {
         await fetchReceiptZnsStatus(receiptNumber, true)
         toast.success(response.data.message || 'Đã gửi lại thông báo Zalo.')
-        
+
 return
       }
 
@@ -186,7 +186,7 @@ return
         const msg = response.data?.message || 'Không thể tải biên lai để in.'
 
         toast.error(msg)
-        
+
 return
       }
 
@@ -203,7 +203,7 @@ return
           toast.error('Phản hồi không hợp lệ từ server.')
         }
 
-        
+
 return
       }
 
@@ -247,7 +247,7 @@ return
             sx={{ width: '100%', maxWidth: `${previewMaxWidth}px` }}
           >
             <Typography variant='body2' color='text.secondary'>
-              Trạng thái Zalo:
+              Gửi thông báo Zalo:
             </Typography>
             <ReceiptZnsStatusSection znsStatus={znsStatus} znsLoading={znsLoading} compact />
           </Box>
@@ -282,7 +282,7 @@ return
             ) : null}
           </Box>
 
-          <Box display='flex' alignItems='center' gap={1.5} flexWrap='wrap'>
+          <Box display='flex' alignItems='center' gap={1.5} flexWrap='nowrap'>
             {items.length > 0 &&
               !items.every(x => x.isActive === false) &&
               cancelStatus?.isInvoiceActive !== false &&

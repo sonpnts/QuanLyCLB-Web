@@ -53,7 +53,7 @@ export const ReceiptZnsStatusSection = ({ znsStatus, znsLoading, compact = false
   return (
     <Box display='flex' flexDirection='column' gap={1} mt={compact ? 0 : 1}>
       <Box display='flex' alignItems='center' gap={1.5} flexWrap='wrap'>
-        <Chip size='small' color={mainColor} label={mainLabel} />
+        {/*<Chip size='small' color={mainColor} label={mainLabel} />*/}
         {!znsStatus.isSent && znsStatus.hasZaloUserId === false && (
           <Typography variant='caption' color='warning.main'>
             Học viên chưa có ZaloUserId — nút gửi Zalo chưa thể hoạt động.
@@ -69,12 +69,12 @@ export const ReceiptZnsStatusSection = ({ znsStatus, znsLoading, compact = false
             return (
               <Box key={`${ms.forMonth}-${ms.forYear}`} display='flex' alignItems='center' gap={1.5} flexWrap='wrap'>
                 <Chip size='small' variant='outlined' color={monthColor} label={ms.monthLabel} />
-                <Typography
-                  variant='caption'
-                  color={ms.isSent ? 'success.main' : ms.hasLog ? 'error.main' : 'warning.main'}
-                >
-                  {monthText}
-                </Typography>
+                {/*<Typography*/}
+                {/*  variant='caption'*/}
+                {/*  color={ms.isSent ? 'success.main' : ms.hasLog ? 'error.main' : 'warning.main'}*/}
+                {/*>*/}
+                {/*  {monthText}*/}
+                {/*</Typography>*/}
                 {ms.sentAt && (
                   <Typography variant='caption' color='text.secondary'>
                     {formatDateTimeVN(ms.sentAt)}
