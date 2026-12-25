@@ -40,8 +40,7 @@ import { exportToExcel, formatVnCurrency } from '@/utils/exportToExcel'
 import useStudentViewDrawer from '@/views/apps/student/list/useStudentViewDrawer'
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
-const YEARS = Array.from({ length: 3 }, (_, i) => new Date().getFullYear() - i)
-
+const YEARS = Array.from({ length: 3 }, (_, i) => new Date().getFullYear() + 1 - i)
 const toSafeNumber = (value: unknown): number => {
   const num = Number(value)
 
