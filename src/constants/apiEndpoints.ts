@@ -158,7 +158,8 @@ export const API_ENDPOINTS = {
     permissionFunctions: '/menu/permission-functions',
     patchPermissionFunctions: (permissionId: string) => `/menu/permissions/${permissionId}/functions`,
     functions: '/menu/functions',
-    functionById: (functionId: string) => `/menu/functions/${functionId}`
+    functionById: (functionId: string) => `/menu/functions/${functionId}`,
+    rbacAudit: '/menu/rbac-audit'
   },
   payments: {
     root: '/payments',

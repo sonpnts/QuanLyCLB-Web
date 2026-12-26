@@ -53,6 +53,33 @@ export type UpsertFunctionRequest = {
   showOnMenu: boolean
 }
 
+// ===== Audit phân quyền API (GET /api/menu/rbac-audit) =====
+
+export type RbacAuditStatus = 'Ok' | 'BlockedNoRole' | 'Unmapped' | 'Unknown'
+
+export type RbacAuditEndpointItem = {
+  method: string
+  api: string
+  status: RbacAuditStatus
+  message: string
+  roles: string[]
+  functionCode?: string | null
+  functionName?: string | null
+}
+
+export type RbacAuditSummary = {
+  totalEndpoints: number
+  ok: number
+  blockedNoRole: number
+  unmapped: number
+  unknown: number
+}
+
+export type RbacAuditResult = {
+  summary: RbacAuditSummary
+  endpoints: RbacAuditEndpointItem[]
+}
+
 class MenuAdminService {
   async getCanonicalRbacMatrix(): Promise<ResponseResult<CanonicalRbacPermissionDto[]>> {
     try {
@@ -179,6 +206,43 @@ return { success: true, message: apiResponse.message }
       logger.error('MenuAdminService', 'deleteFunction', error)
       
 return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+    }
+  }
+  /**
+   * GET /api/menu/rbac-audit (AdminOnly)
+   * Kiểm tra phân quyền đồng loạt toàn bộ API: so từng endpoint với bảng Functions.
+   */
+  async getRbacAudit(): Promise<ResponseResult<RbacAuditResult>> {
+    try {
+      const response = await apiClient.get<any>(API_ENDPOINTS.menu.rbacAudit)
+      const apiResponse = response.data
+
+      if (!apiResponse.isSuccess) {
+        return {
+          success: false,
+          message: apiResponse.message,
+          data: { summary: { totalEndpoints: 0, ok: 0, blockedNoRole: 0, unmapped: 0, unknown: 0 }, endpoints: [] }
+        }
+      }
+
+      const data = apiResponse.data || {}
+
+      return {
+        success: true,
+        message: apiResponse.message,
+        data: {
+          summary: data.summary || { totalEndpoints: 0, ok: 0, blockedNoRole: 0, unmapped: 0, unknown: 0 },
+          endpoints: data.endpoints || []
+        }
+      }
+    } catch (error: any) {
+      logger.error('MenuAdminService', 'getRbacAudit', error)
+      
+      return {
+        success: false,
+        message: error?.response?.data?.message || 'Lỗi kết nối máy chủ',
+        data: { summary: { totalEndpoints: 0, ok: 0, blockedNoRole: 0, unmapped: 0, unknown: 0 }, endpoints: [] }
+      }
     }
   }
 }

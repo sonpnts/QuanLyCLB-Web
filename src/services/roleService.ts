@@ -13,20 +13,34 @@ export interface GetRolesParams {
 export interface CreateRoleRequest {
   name: string
   description?: string
-  permissions?: string[]
 }
 
 export interface UpdateRoleRequest {
   name?: string
   description?: string
-  permissions?: string[]
 }
+
+// Tên vai trò hệ thống (khớp với RbacHelper.ProtectedRoles phía backend) — không thể sửa/xóa, không được tạo trùng
+export const PROTECTED_ROLE_NAMES = ['Administrator', 'Admin'] as const
+
+export const isProtectedRoleName = (name?: string | null): boolean =>
+  !!name && PROTECTED_ROLE_NAMES.some(item => item.toLowerCase() === name.trim().toLowerCase())
 
 export interface RoleType {
   id: string
   name: string
   description?: string
+  /** Tên tiếng Việt do backend trả về (RbacHelper.GetDisplayName) */
+  displayName: string
+  /** Vai trò hệ thống (Administrator / Admin legacy) */
+  isSystemRole: boolean
+  /** Backend cho phép chỉnh sửa role này (false với vai trò hệ thống) */
+  canEdit: boolean
+  /** Backend cho phép xóa role này (false với vai trò hệ thống) */
+  canDelete: boolean
+  /** @deprecated API mới không còn trả về — giữ để tương thích ngược */
   permissions?: string[]
+  /** @deprecated API mới không còn trả về */
   isActive?: boolean
   createdDate?: string
   createdBy?: string
@@ -38,6 +52,10 @@ export interface ApiRoleResponse {
   id: string
   name: string
   description?: string
+  displayName?: string
+  isSystemRole?: boolean
+  canEdit?: boolean
+  canDelete?: boolean
   permissions?: string[]
   isActive?: boolean
   createdAt?: string
@@ -61,10 +79,17 @@ class RoleService {
 
   // Map API response to RoleType
   private mapApiRoleToRoleType(apiRole: ApiRoleResponse): RoleType {
+    // Fallback an toàn nếu backend cũ chưa trả cờ mới: suy ra từ tên vai trò hệ thống
+    const isSystemRole = apiRole.isSystemRole ?? isProtectedRoleName(apiRole.name)
+
     return {
       id: apiRole.id,
       name: apiRole.name,
       description: apiRole.description,
+      displayName: apiRole.displayName || apiRole.name,
+      isSystemRole,
+      canEdit: apiRole.canEdit ?? !isSystemRole,
+      canDelete: apiRole.canDelete ?? !isSystemRole,
       permissions: apiRole.permissions,
       isActive: apiRole.isActive !== undefined ? apiRole.isActive : true,
       createdDate: apiRole.createdAt,

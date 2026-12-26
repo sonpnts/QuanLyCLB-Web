@@ -29,6 +29,7 @@ import menuAdminService, {
 import roleService, { type RoleType } from '@/services/roleService'
 import { useNotification } from '@/contexts/notificationContext'
 import menuService from '@/services/menuService'
+import RbacAuditPanel from './RbacAuditPanel'
 import {
   RBAC_ACTION_LABELS,
   RBAC_ACTION_ORDER,
@@ -333,6 +334,7 @@ const PermissionMatrix = () => {
           <Tab label='Phân quyền Role' />
           <Tab label='Permission - Function' />
           <Tab label='Quản lý Function' />
+          <Tab label='Kiểm tra phân quyền API' />
         </Tabs>
 
         {tab === 0 && (
@@ -639,6 +641,7 @@ const PermissionMatrix = () => {
             </div>
           </>
         )}
+        {tab === 3 && <RbacAuditPanel />}
       </CardContent>
     </Card>
   )

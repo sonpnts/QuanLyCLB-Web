@@ -17,6 +17,7 @@ import DialogContent from '@mui/material/DialogContent'
 import DialogActions from '@mui/material/DialogActions'
 import TextField from '@mui/material/TextField'
 import Grid from '@mui/material/Grid2'
+import Tooltip from '@mui/material/Tooltip'
 
 // Third-party Imports
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
@@ -26,7 +27,7 @@ import type { FilterFn } from '@tanstack/react-table'
 import type { RoleType, GetRolesParams } from '@/services/roleService'
 
 // Service Imports
-import roleService from '@/services/roleService'
+import roleService, { isProtectedRoleName } from '@/services/roleService'
 
 // Context Imports
 import { useNotification } from '@/contexts/notificationContext'
@@ -83,6 +84,13 @@ const RoleManagementTable = () => {
 
   // Handle create role
   const handleCreateRole = async () => {
+    // Chặn phía client tên vai trò hệ thống (backend cũng chặn, hiển thị thêm thông báo sớm)
+    if (isProtectedRoleName(roleName)) {
+      showNotification(`Tên vai trò "${roleName.trim()}" là vai trò hệ thống, không thể tạo mới.`, 'warning')
+
+      return
+    }
+
     try {
       setLoading(true)
 
@@ -113,6 +121,13 @@ const RoleManagementTable = () => {
   const handleUpdateRole = async () => {
     if (!selectedRole) return
 
+    // Không cho đổi tên thành tên vai trò hệ thống (tránh leo thang đặc quyền)
+    if (isProtectedRoleName(roleName) && roleName.trim().toLowerCase() !== selectedRole.name.toLowerCase()) {
+      showNotification(`Không thể đổi tên thành vai trò hệ thống "${roleName.trim()}".`, 'warning')
+
+      return
+    }
+
     try {
       setLoading(true)
 
@@ -141,14 +156,25 @@ const RoleManagementTable = () => {
   }
 
   // Handle delete role
-  const handleDeleteRole = useCallback(async (id: string) => {
+  const handleDeleteRole = useCallback(async (role: RoleType) => {
+    if (!role.canDelete) {
+      showNotification(
+        role.isSystemRole
+          ? `Vai trò hệ thống "${role.displayName}" không thể xóa được.`
+          : 'Vai trò này không thể xóa.',
+        'warning'
+      )
+
+      return
+    }
+
     try {
       setLoading(true)
-      const response = await roleService.deleteRole(id)
+      const response = await roleService.deleteRole(role.id)
 
       if (response.success) {
-        setData(prevData => prevData.filter(role => role.id !== id))
-        setFilteredData(prevData => prevData.filter(role => role.id !== id))
+        setData(prevData => prevData.filter(item => item.id !== role.id))
+        setFilteredData(prevData => prevData.filter(item => item.id !== role.id))
         showNotification('Xóa vai trò thành công.', 'success')
       } else {
         showNotification(response.message || 'Không thể xóa vai trò.', 'error')
@@ -161,18 +187,24 @@ const RoleManagementTable = () => {
     }
   }, [showNotification])
 
-  // Roles do not support restore (no soft-delete)
-  const handleRestoreRole = useCallback(() => {
-    showNotification('Vai trò không hỗ trợ khôi phục.', 'warning')
-  }, [showNotification])
-
   // Handle edit role
   const handleEditRole = useCallback((role: RoleType) => {
+    if (!role.canEdit) {
+      showNotification(
+        role.isSystemRole
+          ? `Vai trò hệ thống "${role.displayName}" không thể chỉnh sửa hoặc đổi tên.`
+          : 'Vai trò này không thể chỉnh sửa.',
+        'warning'
+      )
+
+      return
+    }
+
     setSelectedRole(role)
     setRoleName(role.name)
     setRoleDescription(role.description || '')
     setEditRoleOpen(true)
-  }, [])
+  }, [showNotification])
 
   // Columns
   const columns = useMemo(
@@ -180,64 +212,65 @@ const RoleManagementTable = () => {
       columnHelper.accessor('name', {
         header: 'Tên vai trò',
         cell: ({ row }) => (
-          <Typography variant='body2' className='font-medium'>
-            {row.original.name}
-          </Typography>
+          <Box className='flex items-center gap-2 flex-wrap'>
+            <Box>
+              <Typography variant='body2' className='font-medium'>
+                {row.original.displayName || row.original.name}
+              </Typography>
+              {row.original.displayName && row.original.displayName !== row.original.name && (
+                <Typography variant='caption' color='text.secondary'>
+                  {row.original.name}
+                </Typography>
+              )}
+            </Box>
+            {row.original.isSystemRole && (
+              <Chip label='Hệ thống' size='small' color='primary' variant='tonal' />
+            )}
+          </Box>
         )
       }),
       columnHelper.accessor('description', {
         header: 'Mô tả',
         cell: ({ row }) => <Typography variant='body2'>{row.original.description || '-'}</Typography>
       }),
-      columnHelper.accessor('permissions', {
-        header: 'Quyền',
-        cell: ({ row }) => (
-          <Box className='flex flex-wrap gap-1'>
-            {row.original.permissions && row.original.permissions.length > 0 ? (
-              row.original.permissions.map((permission, index) => (
-                <Chip key={index} label={permission} size='small' color='info' variant='tonal' />
-              ))
-            ) : (
-              <Typography variant='body2' color='text.secondary'>
-                -
-              </Typography>
-            )}
-          </Box>
-        )
-      }),
-      columnHelper.accessor('isActive', {
-        header: 'Trạng thái',
-        cell: ({ row }) => (
-          <Chip
-            label={row.original.isActive ? 'Hoạt động' : 'Không hoạt động'}
-            color={row.original.isActive ? 'success' : 'error'}
-            variant='tonal'
-            size='small'
-          />
-        )
-      }),
       columnHelper.display({
         id: 'actions',
         header: 'Thao tác',
         cell: ({ row }) => (
           <Box className='flex items-center gap-2'>
-            <IconButton size='small' onClick={() => handleEditRole(row.original)} color='primary'>
-              <i className='ri-edit-line text-xl' />
-            </IconButton>
-            {!row.original.isActive ? (
-              <IconButton size='small' onClick={() => handleRestoreRole()} color='success'>
-                <i className='ri-restart-line text-xl' />
-              </IconButton>
-            ) : (
-              <IconButton size='small' onClick={() => handleDeleteRole(row.original.id)} color='error'>
-                <i className='ri-delete-bin-7-line text-xl' />
-              </IconButton>
-            )}
+            <Tooltip
+              title={row.original.canEdit ? '' : 'Vai trò hệ thống không thể chỉnh sửa'}
+            >
+              <span>
+                <IconButton
+                  size='small'
+                  onClick={() => handleEditRole(row.original)}
+                  color='primary'
+                  disabled={!row.original.canEdit}
+                >
+                  <i className='ri-edit-line text-xl' />
+                </IconButton>
+              </span>
+            </Tooltip>
+            <Tooltip
+              title={row.original.canDelete ? '' : 'Vai trò hệ thống không thể xóa'}
+            >
+              <span>
+                <IconButton
+                  size='small'
+                  onClick={() => handleDeleteRole(row.original)}
+                  color='error'
+                  disabled={!row.original.canDelete}
+                >
+                  <i className='ri-delete-bin-7-line text-xl' />
+                </IconButton>
+              </span>
+            </Tooltip>
           </Box>
         )
       })
     ],
-    [handleDeleteRole, handleEditRole, handleRestoreRole]
+    [handleDeleteRole, handleEditRole]
   )
 
   // Table
