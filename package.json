@@ -127,6 +127,10 @@
   "overrides": {
     "rimraf": "^5.0.7"
   },
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "prisma": {
     "schema": "./src/prisma/schema.prisma"
   }

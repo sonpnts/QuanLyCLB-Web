@@ -75,7 +75,7 @@ return
 return
       }
 
-      const contentType = response.headers?.['content-type'] || ''
+      const contentType = String(response.headers?.['content-type'] ?? '')
 
       if (!contentType.includes('application/pdf')) {
         const text = typeof response.data === 'string' ? response.data : await (response.data as Blob).text()

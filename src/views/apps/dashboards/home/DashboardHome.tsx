@@ -212,13 +212,13 @@ const DashboardHome = () => {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
   })
 
-
   const canViewAdminDashboard = useMemo(
     () => hasPermission(auth?.permissions, 'Dashboard.Admin.View') || hasAdminRole(auth?.roles),
     [auth?.permissions, auth?.roles]
   )
-  const isAdmin  = useMemo(
-    ()=>hasAdminRole(auth?.roles),
+  const isAdmin = useMemo(
+    () => hasAdminRole(auth?.roles),
+    [auth?.roles]
   )
 
   const canViewNotifications = useMemo(
