@@ -217,7 +217,7 @@ const DashboardHome = () => {
     () => hasPermission(auth?.permissions, 'Dashboard.Admin.View') || hasAdminRole(auth?.roles),
     [auth?.permissions, auth?.roles]
   )
-  const isAdmin  =useMemo(
+  const isAdmin  = useMemo(
     ()=>hasAdminRole(auth?.roles),
   )
 
@@ -477,7 +477,7 @@ const DashboardHome = () => {
         </Grid>
       )}
 
-      {canViewCheckin && !isAdmin (
+      {canViewCheckin && !isAdmin && (
         <Grid size={{ xs: 12 }}>
           <CheckInView />
         </Grid>

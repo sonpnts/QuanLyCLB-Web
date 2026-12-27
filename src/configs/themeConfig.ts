@@ -55,8 +55,8 @@ export type Config = {
 }
 
 const themeConfig: Config = {
-  templateName: 'Hệ thống quản lý câu lạc bộ (CMIS) - Tấn Đạt Taekwondo',
-  name: 'Câu lạc bộ võ thuật Tấn Đạt Taekwondo',
+  templateName: 'Hệ thống quản lý câu lạc bộ Taekwondo(CMIS)',
+  name: 'Câu lạc bộ võ thuật Taekwondo DEMO',
   homePageUrl: '/dashboards/home',
   settingsCookieName: 'cmis-tandattaekwondo',
   mode: 'system', // 'system', 'light', 'dark'

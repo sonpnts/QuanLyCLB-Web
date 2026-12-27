@@ -188,7 +188,7 @@ const CashHandoverListTable = () => {
 
       if (!response.success || !response.data) {
         showNotificationRef.current(response.message || 'Không thể tải chi tiết phiếu bàn giao.', 'error')
-        
+
 return
       }
 
@@ -206,7 +206,7 @@ return
 
       if (!response.success || !response.data) {
         showNotificationRef.current(response.message || 'Không thể xác nhận phiếu bàn giao.', 'error')
-        
+
 return
       }
 
@@ -230,7 +230,7 @@ return
 
     if (!rejectReason.trim()) {
       showNotificationRef.current('Vui lòng nhập lý do từ chối.', 'error')
-      
+
 return
     }
 
@@ -240,7 +240,7 @@ return
 
       if (!response.success || !response.data) {
         showNotificationRef.current(response.message || 'Không thể từ chối phiếu bàn giao.', 'error')
-        
+
 return
       }
 
@@ -291,8 +291,8 @@ return
 
           return (
             <div className='flex flex-col'>
-              <Typography color={amount > 0 ? 'error.main' : 'text.secondary'}>
-                {amount > 0 ? `-${formatCurrency(amount)}` : '—'}
+              <Typography color={amount > 0 ? 'warning.main' : 'text.secondary'}>
+                {amount > 0 ? formatCurrency(amount) : '—'}
               </Typography>
               {deductionCount > 0 && (
                 <Typography variant='caption' color='text.secondary'>
@@ -506,8 +506,8 @@ return
                         {formatCurrency(item.amountHandedOver)}
                       </Typography>
                       {item.totalDeductionAmount > 0 && (
-                        <Typography variant='caption' color='error.main'>
-                          -{formatCurrency(item.totalDeductionAmount)} ({item.deductions?.length || 0} khoản)
+                        <Typography variant='caption' color='warning.main'>
+                          {formatCurrency(item.totalDeductionAmount)} ghi nhận riêng ({item.deductions?.length || 0} khoản)
                         </Typography>
                       )}
                     </div>

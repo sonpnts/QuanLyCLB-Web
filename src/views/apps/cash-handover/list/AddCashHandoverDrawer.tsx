@@ -172,11 +172,6 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
     [collections]
   )
 
-  const totalAfterDeduction = useMemo(
-    () => Math.max(0, totalAvailableToHandover - totalDeductionAmount),
-    [totalAvailableToHandover, totalDeductionAmount]
-  )
-
   const totalCashAvailableToHandover = useMemo(
     () => collections.reduce((sum, item) => sum + Number(item.cashAvailableToHandover || 0), 0),
     [collections]
@@ -357,11 +352,14 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
                 <>
                   <Divider sx={{ my: 1 }} />
                   <Box display='flex' justifyContent='space-between'>
-                    <Typography variant='body2' color='error.main'>Sau khi giảm trừ HLV:</Typography>
-                    <Typography variant='body2' className='font-semibold' color='error.main'>
-                      {formatCurrency(totalAfterDeduction)}
+                    <Typography variant='body2' color='text.secondary'>Giảm trừ HLV (ghi nhận riêng):</Typography>
+                    <Typography variant='body2' className='font-medium' color='warning.main'>
+                      {formatCurrency(totalDeductionAmount)}
                     </Typography>
                   </Box>
+                  <Typography variant='caption' color='text.secondary'>
+                    Các khoản trừ chỉ được ghi nhận để đối soát/quyết toán sau, KHÔNG trừ vào số tiền bàn giao.
+                  </Typography>
                 </>
               )}
             </Box>
@@ -470,7 +468,9 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
                 <Button type='button' size='small' startIcon={<i className='ri-add-line' />} onClick={addDeductionRow}>Thêm</Button>
               </div>
               {deductions.length === 0 && (
-                <Typography variant='body2' color='text.secondary'>Chưa có khoản trừ. Nhấn Thêm để nhập khoản giảm trừ HLV.</Typography>
+                <Typography variant='body2' color='text.secondary'>
+                  Chưa có khoản trừ. Nhấn Thêm để ghi nhận khoản giảm trừ HLV (chỉ ghi nhận đối soát, không trừ vào số tiền bàn giao).
+                </Typography>
               )}
               {deductions.map(item => (
                 <div key={item.tempId} className='flex gap-2 mb-2 items-center'>
@@ -487,7 +487,7 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
 
             <div className='flex items-center gap-3 flex-col sm:flex-row'>
               <Button type='submit' variant='contained' disabled={loading || saving || totalAvailableToHandover <= 0} fullWidth className='sm:w-auto'>
-                {saving ? 'Đang xử lý...' : `Tạo phiếu bàn giao ${formatCurrency(totalAfterDeduction > 0 ? totalAfterDeduction : totalAvailableToHandover)}`}
+                {saving ? 'Đang xử lý...' : `Tạo phiếu bàn giao ${formatCurrency(totalAvailableToHandover)}`}
               </Button>
               <Button type='button' variant='outlined' color='error' onClick={resetAndClose} fullWidth className='sm:w-auto'>Hủy</Button>
             </div>

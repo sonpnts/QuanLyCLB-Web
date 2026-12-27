@@ -109,9 +109,9 @@ const CashHandoverDetailDialog = ({ open, data, onClose }: Props) => {
                 </Typography>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <Typography variant='body2' color='text.secondary'>Tổng khoản trừ HLV</Typography>
-                <Typography className='mt-1' color={data.totalDeductionAmount > 0 ? 'error.main' : 'text.secondary'}>
-                  {data.totalDeductionAmount > 0 ? `-${formatCurrency(data.totalDeductionAmount)}` : 'Không có'}
+                <Typography variant='body2' color='text.secondary'>Giảm trừ HLV</Typography>
+                <Typography className='mt-1' color={data.totalDeductionAmount > 0 ? 'warning.main' : 'text.secondary'}>
+                  {data.totalDeductionAmount > 0 ? formatCurrency(data.totalDeductionAmount) : 'Không có'}
                 </Typography>
               </Grid>
               <Grid item xs={12} sm={6}>
@@ -155,8 +155,11 @@ const CashHandoverDetailDialog = ({ open, data, onClose }: Props) => {
               <>
                 <Divider />
                 <div>
-                  <Typography variant='subtitle2' className='font-semibold mb-2'>
+                  <Typography variant='subtitle2' className='font-semibold mb-1'>
                     Khoản giảm trừ HLV ({data.deductions.length} khoản — {formatCurrency(data.totalDeductionAmount)})
+                  </Typography>
+                  <Typography variant='caption' color='text.secondary' className='block mb-2'>
+                    Chỉ ghi nhận để đối soát/quyết toán sau — không trừ vào số tiền bàn giao.
                   </Typography>
                   <div className='overflow-x-auto'>
                     <Table size='small' sx={{ minWidth: 300 }}>
@@ -173,7 +176,7 @@ const CashHandoverDetailDialog = ({ open, data, onClose }: Props) => {
                             <TableCell>{idx + 1}</TableCell>
                             <TableCell>{deduction.description}</TableCell>
                             <TableCell align='right'>
-                              <Typography color='error.main'>-{formatCurrency(deduction.amount)}</Typography>
+                              <Typography>{formatCurrency(deduction.amount)}</Typography>
                             </TableCell>
                           </TableRow>
                         ))}

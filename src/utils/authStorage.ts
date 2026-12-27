@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'clb-auth'
+const STORAGE_KEY = 'cmis-auth'
 
 export type AuthUser = {
   id: string
@@ -45,7 +45,7 @@ export const authStorage = {
     try {
       const parsed = JSON.parse(raw) as Partial<AuthSnapshot>
 
-      
+
 return {
         accessToken: parsed.accessToken || '',
         refreshToken: parsed.refreshToken || '',
