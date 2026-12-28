@@ -1174,11 +1174,11 @@ return
 return
     }
 
-    if (sendZaloOverride === undefined && shouldSendZaloConfirmation && !studentHasZalo) {
-      setZaloPromptOpen(true)
-
-return
-    }
+    // if (sendZaloOverride === undefined && shouldSendZaloConfirmation && !studentHasZalo) {
+    //   setZaloPromptOpen(true)
+    //
+    //     return
+    // }
 
     await submitPayment(items, effectiveCollectorId, sendZaloOverride ?? (shouldSendZaloConfirmation && studentHasZalo))
   }
@@ -1937,10 +1937,10 @@ return
                         <Typography className='text-right'>{selectedClass?.name || draftInfo?.className || '-'}</Typography>
                       </div>
                     </Stack>
-                    {!studentHasZalo && (
-                      <Alert severity='warning'>Chưa liên kết zalo, sẽ KHÔNG nhận được biên lai</Alert>
+                    {/*{!studentHasZalo && (*/}
+                    {/*  <Alert severity='warning'>Chưa liên kết zalo, sẽ KHÔNG nhận được biên lai</Alert>*/}
 
-                    )}
+                    {/*)}*/}
                   </Paper>
                   <div className='flex items-center justify-between'>
                     <Typography color='text.secondary'>Học phí</Typography>
@@ -1997,23 +1997,23 @@ return
         </Grid>
       )}
 
-      <StudentZaloLinkPromptDialog
-        open={zaloPromptOpen}
-        student={selectedStudent}
-        skipLabel='Bỏ qua'
-        message='Học viên chưa liên kết Zalo để nhận thông báo đóng học phí. Vui lòng liên kết để nhận thông báo, hoặc bỏ qua nếu không cần.'
-        onClose={() => setZaloPromptOpen(false)}
-        onSkip={() => {
-          setZaloPromptOpen(false)
-          void handleSubmit(false)
-        }}
-        onLinked={updatedStudent => {
-          setStudents(prev => prev.map(item => (item.id === updatedStudent.id ? updatedStudent : item)))
-          setSelectedStudent(updatedStudent)
-          setZaloPromptOpen(false)
-          void handleSubmit(true)
-        }}
-      />
+      {/*<StudentZaloLinkPromptDialog*/}
+      {/*  open={zaloPromptOpen}*/}
+      {/*  student={selectedStudent}*/}
+      {/*  skipLabel='Bỏ qua'*/}
+      {/*  message='Học viên chưa liên kết Zalo để nhận thông báo đóng học phí. Vui lòng liên kết để nhận thông báo, hoặc bỏ qua nếu không cần.'*/}
+      {/*  onClose={() => setZaloPromptOpen(false)}*/}
+      {/*  onSkip={() => {*/}
+      {/*    setZaloPromptOpen(false)*/}
+      {/*    void handleSubmit(false)*/}
+      {/*  }}*/}
+      {/*  onLinked={updatedStudent => {*/}
+      {/*    setStudents(prev => prev.map(item => (item.id === updatedStudent.id ? updatedStudent : item)))*/}
+      {/*    setSelectedStudent(updatedStudent)*/}
+      {/*    setZaloPromptOpen(false)*/}
+      {/*    void handleSubmit(true)*/}
+      {/*  }}*/}
+      {/*/>*/}
 
       <ReceiptPreviewDialog
         open={receiptPreviewOpen}

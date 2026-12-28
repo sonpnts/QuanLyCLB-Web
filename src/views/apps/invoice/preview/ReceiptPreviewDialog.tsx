@@ -246,10 +246,10 @@ return
             flexWrap='wrap'
             sx={{ width: '100%', maxWidth: `${previewMaxWidth}px` }}
           >
-            <Typography variant='body2' color='text.secondary'>
-              Gửi thông báo Zalo:
-            </Typography>
-            <ReceiptZnsStatusSection znsStatus={znsStatus} znsLoading={znsLoading} compact />
+            {/*<Typography variant='body2' color='text.secondary'>*/}
+            {/*  Gửi thông báo Zalo:*/}
+            {/*</Typography>*/}
+            {/*<ReceiptZnsStatusSection znsStatus={znsStatus} znsLoading={znsLoading} compact />*/}
           </Box>
 
           <Box sx={{ width: '100%', maxWidth: `${previewMaxWidth}px`, mx: 'auto' }}>

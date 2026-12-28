@@ -2,7 +2,7 @@
 import GuideView from '@/views/apps/help/help'
 
 export const metadata: Metadata = {
-  title: 'Hướng dẫn sử dụng | CMIS - Tấn Đạt Taekwondo',
+  title: 'Hướng dẫn sử dụng',
   description: 'Tài liệu và hướng dẫn sử dụng hệ thống CMIS'
 }
 

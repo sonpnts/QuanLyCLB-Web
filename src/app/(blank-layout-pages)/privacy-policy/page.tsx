@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Chính sách bảo mật | Tấn Đạt Taekwondo',
+  title: 'Chính sách bảo mật',
   description:
     'Thông tin về việc thu thập, sử dụng và bảo vệ dữ liệu cá nhân, bao gồm dữ liệu người dùng Google, trong hệ thống chấm công và quản lý CLB võ.'
 }

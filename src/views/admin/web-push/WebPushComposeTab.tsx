@@ -39,7 +39,7 @@ interface Props {
 export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) => {
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
-  const [icon, setIcon] = useState('/images/logos/IMG_2911.png')
+  const [icon, setIcon] = useState('/images/logos/logo-cmis.png')
   const [image, setImage] = useState('')
   const [url, setUrl] = useState('/dashboards/home')
 
@@ -274,7 +274,7 @@ export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) =>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <TextField
                       label='Icon thông báo'
-                      placeholder='/images/logos/IMG_2911.png'
+                      placeholder='/images/logos/logo-cmis.png'
                       value={icon}
                       onChange={e => setIcon(e.target.value)}
                       fullWidth
@@ -443,7 +443,7 @@ export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) =>
             >
               <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
                 <Avatar
-                  src={icon || '/images/logos/IMG_2911.png'}
+                  src={icon || '/images/logos/logo-cmis.png'}
                   alt='Icon'
                   sx={{ width: 40, height: 40, borderRadius: 1.5 }}
                 />
@@ -492,9 +492,9 @@ export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) =>
               }}
             >
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-                <Avatar src={icon || '/images/logos/IMG_2911.png'} sx={{ width: 20, height: 20 }} />
+                <Avatar src={icon || '/images/logos/logo-cmis.png'} sx={{ width: 20, height: 20 }} />
                 <Typography variant='caption' fontWeight={600} color='text.secondary'>
-                  CMIS • Tấn Đạt Taekwondo
+                  CMIS
                 </Typography>
                 <Typography variant='caption' color='text.disabled' sx={{ ml: 'auto' }}>
                   Bây giờ

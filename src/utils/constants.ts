@@ -1,4 +1,7 @@
 // Day of Week Constants
+import { useMemo } from 'react'
+import { hasAdminRole } from '@/utils/roleUtils'
+
 export const DAY_OF_WEEK_OPTIONS = [
   { value: 0, label: 'Chủ nhật' },
   { value: 1, label: 'Thứ hai' },
@@ -35,4 +38,8 @@ export const getStatusLabel = (isActive: boolean): string => {
 // Helper function to get status color for Chip
 export const getStatusColor = (isActive: boolean): 'success' | 'error' => {
   return isActive ? 'success' : 'error'
+}
+
+export const isAdmin = (roles?: string[]): boolean => {
+  return hasAdminRole(roles)
 }

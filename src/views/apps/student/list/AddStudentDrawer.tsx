@@ -289,20 +289,20 @@ const AddStudentDrawer = ({ open, handleClose, setData, classOptions = [], onStu
         </div>
       </Drawer>
 
-      <StudentZaloLinkPromptDialog
-        open={zaloPromptOpen}
-        student={zaloPromptStudent}
-        skipLabel='Để sau'
-        message='Học viên chưa liên kết Zalo để nhận thông báo đóng học phí. Vui lòng liên kết để nhận thông báo, hoặc bỏ qua nếu không cần.'
-        onClose={() => {
-          setZaloPromptOpen(false)
-          setZaloPromptStudent(null)
-        }}
-        onLinked={updatedStudent => {
-          setData(prev => prev.map(item => (item.id === updatedStudent.id ? updatedStudent : item)))
-          setZaloPromptStudent(updatedStudent)
-        }}
-      />
+      {/*<StudentZaloLinkPromptDialog*/}
+      {/*  open={zaloPromptOpen}*/}
+      {/*  student={zaloPromptStudent}*/}
+      {/*  skipLabel='Để sau'*/}
+      {/*  message='Học viên chưa liên kết Zalo để nhận thông báo đóng học phí. Vui lòng liên kết để nhận thông báo, hoặc bỏ qua nếu không cần.'*/}
+      {/*  onClose={() => {*/}
+      {/*    setZaloPromptOpen(false)*/}
+      {/*    setZaloPromptStudent(null)*/}
+      {/*  }}*/}
+      {/*  onLinked={updatedStudent => {*/}
+      {/*    setData(prev => prev.map(item => (item.id === updatedStudent.id ? updatedStudent : item)))*/}
+      {/*    setZaloPromptStudent(updatedStudent)*/}
+      {/*  }}*/}
+      {/*/>*/}
     </>
   )
 }

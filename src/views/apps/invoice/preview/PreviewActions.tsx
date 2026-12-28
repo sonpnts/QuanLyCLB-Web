@@ -50,7 +50,7 @@ const PreviewActions = ({ receiptNumber, items = [], znsStatus, znsLoading, znsR
   useEffect(() => {
     if (!receiptNumber) {
       setCancelStatus(null)
-      
+
 return
     }
 
@@ -71,7 +71,7 @@ return
         const msg = response.data?.message || 'Không thể tải biên lai để in.'
 
         showNotification(msg, 'error')
-        
+
 return
       }
 
@@ -88,7 +88,7 @@ return
           showNotification('Phản hồi không hợp lệ từ server.', 'error')
         }
 
-        
+
 return
       }
 
@@ -109,22 +109,22 @@ return
     <Card>
       <CardContent>
         <Stack spacing={3}>
-          <Box>
-            <Typography variant='subtitle2' color='text.secondary' gutterBottom>
-              Trạng thái Zalo
-            </Typography>
-            <ReceiptZnsStatusSection znsStatus={znsStatus} znsLoading={znsLoading} compact />
-          </Box>
+          {/*<Box>*/}
+          {/*  <Typography variant='subtitle2' color='text.secondary' gutterBottom>*/}
+          {/*    Trạng thái Zalo*/}
+          {/*  </Typography>*/}
+          {/*  <ReceiptZnsStatusSection znsStatus={znsStatus} znsLoading={znsLoading} compact />*/}
+          {/*</Box>*/}
 
           <Stack spacing={1.5}>
-            <ReceiptZnsRetryButton
-              fullWidth
-              znsStatus={znsStatus}
-              znsLoading={znsLoading}
-              znsRetrying={znsRetrying}
-              disabled={items.length === 0 || items.every(x => x.isActive === false) || cancelStatus?.isInvoiceActive === false}
-              onRetry={onRetryZns}
-            />
+            {/*<ReceiptZnsRetryButton*/}
+            {/*  fullWidth*/}
+            {/*  znsStatus={znsStatus}*/}
+            {/*  znsLoading={znsLoading}*/}
+            {/*  znsRetrying={znsRetrying}*/}
+            {/*  disabled={items.length === 0 || items.every(x => x.isActive === false) || cancelStatus?.isInvoiceActive === false}*/}
+            {/*  onRetry={onRetryZns}*/}
+            {/*/>*/}
             <Button
               fullWidth
               variant='contained'

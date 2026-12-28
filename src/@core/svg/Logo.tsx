@@ -1,7 +1,7 @@
 import type { ImgHTMLAttributes } from 'react'
 
 const Logo = (props: ImgHTMLAttributes<HTMLImageElement>) => {
-  const { alt = 'Logo', src = '/images/logos/logo.svg', style, ...rest } = props
+  const { alt = 'Logo', src = '/images/logos/logo-cmis.png', style, ...rest } = props
 
   return (
     <img

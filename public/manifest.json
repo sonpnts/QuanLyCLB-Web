@@ -1,7 +1,7 @@
 {
-  "name": "CMIS - Tấn Đạt Taekwondo",
+  "name": "CMIS",
   "short_name": "CMIS",
-  "description": "Central Management Information System - Hệ thống thông tin quản lý tập trung Tấn Đạt Taekwondo",
+  "description": "Central Management Information System - Hệ thống thông tin quản lý tập trung",
   "start_url": "/dashboards/home",
   "scope": "/",
   "display": "standalone",
@@ -10,12 +10,12 @@
   "theme_color": "#666cff",
   "icons": [
     {
-      "src": "/images/logos/IMG_2911.png",
+      "src": "/images/logos/logo.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/images/logos/IMG_2911.png",
+      "src": "/images/logos/logo.png",
       "sizes": "512x512",
       "type": "image/png"
     }

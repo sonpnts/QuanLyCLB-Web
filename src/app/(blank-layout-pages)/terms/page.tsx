@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Điều khoản dịch vụ | Quản lý Tấn Đạt Taekwondo',
+  title: 'Điều khoản dịch vụ',
   description: 'Điều khoản sử dụng hệ thống chấm công và quản lý CLB võ – quy định quyền, nghĩa vụ và trách nhiệm của người dùng.'
 }
 

@@ -23,11 +23,11 @@ self.addEventListener('push', event => {
     }
   }
 
-  const title = data.title || 'Thông báo từ CMIS - Tấn Đạt Taekwondo';
+  const title = data.title || 'Thông báo từ CMIS';
   const options = {
     body: data.body || 'Bạn có thông báo mới từ câu lạc bộ.',
-    icon: data.icon || '/images/logos/IMG_2911.png',
-    badge: data.badge || '/images/logos/IMG_2911.png',
+    icon: data.icon || '/images/logos/logo-cmis.png',
+    badge: data.badge || '/images/logos/logo-cmis.png',
     image: data.image || undefined,
     data: {
       url: data.data?.url || data.url || '/dashboards/home',

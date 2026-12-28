@@ -21,13 +21,13 @@ import '@/app/globals.css'
 import '@assets/iconify-icons/generated-icons.css'
 
 export const metadata = {
-  title: 'CMIS - Tấn Đạt Taekwondo',
-  description: 'Central Management Information System - Hệ thống thông tin quản lý tập trung',
+  title: 'CMIS - Taekwondo ',
+  description: 'Central Management Information System - Hệ thống quản lý thông tin câu lạc bộ tập trung',
   manifest: '/manifest.json',
   icons: {
-    icon: [{ url: '/images/logos/logo.svg', type: 'image/svg+xml' }],
-    shortcut: ['/images/logos/logo.svg'],
-    apple: [{ url: '/images/logos/IMG_2911.png', sizes:"180x180", type: 'image/png' }]
+    icon: [{ url: '/images/logos/logo-cmis.png', type: 'image/png' }],
+    shortcut: ['/images/logos/logo.png'],
+    apple: [{ url: '/images/logos/logo.png', sizes:"180x180", type: 'image/png' }]
   },
  appleWebApp: {
 
@@ -39,15 +39,15 @@ export const metadata = {
 
   },
   openGraph: {
-    title: 'CMIS - Tấn Đạt Taekwondo',
-    description: 'Hệ thống thông tin quản lý tập trung',
-    images: ['/images/logos/logo.svg']
+    title: 'CMIS',
+    description: 'Hệ thống quản lý thông tin câu lạc bộ tập trung',
+    images: ['/images/logos/logo-cmis.png']
   },
   twitter: {
     card: 'summary',
-    title: 'CMIS - Tấn Đạt Taekwondo',
-    description: 'Hệ thống thông tin quản lý tập trung',
-    images: ['/images/logos/logo.svg']
+    title: 'CMIS',
+    description: 'Hệ thống quản lý thông tin câu lạc bộ tập trung',
+    images: ['/images/logos/logo-cmis']
   }
 }
 

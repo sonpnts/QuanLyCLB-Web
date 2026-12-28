@@ -4,8 +4,14 @@ import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
 import Box from '@mui/material/Box'
+import { isAdmin } from '@/utils/constants'
+import { useAuth } from '@/contexts/authContext'
 
 const GuideView = () => {
+  const { auth } = useAuth()
+
+  const admin = isAdmin(auth?.roles)
+
   return (
     <Card>
       <CardHeader title='Hướng dẫn sử dụng CMIS' className='p-4 sm:p-6' />
@@ -22,18 +28,35 @@ const GuideView = () => {
             overflow: 'hidden'
           }}
         >
-          <iframe
-            src='https://docs.google.com/document/d/e/2PACX-1vRPOw2anqHiGL45gUWcYlR8mAdzClu9EmCiM0gx_HXxpZciUkbkVIj6UHIsNd36vSEqNzEq_hxfMdgp/pub?embedded=true'
-            title='Hướng dẫn sử dụng CMIS'
-            width='100%'
-            height='100%'
-            style={{
-              border: 'none',
-              display: 'block'
-            }}
-            loading='lazy'
-            allowFullScreen
-          />
+          <>
+            { admin ? (
+              <iframe
+                src='https://docs.google.com/document/d/e/2PACX-1vT0TZPlAVTegD2CI-Cz0PDSJaL7kGvo2cbpTFpY-KcpupdxNwI4XGZf1h3qUZgF08K95hijRGUR6WTU/pub?embedded=true'
+                title='Hướng dẫn sử dụng CMIS - Admin'
+                width='100%'
+                height='100%'
+                style={{
+                  border: 'none',
+                  display: 'block'
+                }}
+                loading='lazy'
+                allowFullScreen
+              />
+            ) : (
+              <iframe
+                src='https://docs.google.com/document/d/e/2PACX-1vRKE3oWFJlMtZbwjhA-MUp_9k2FI1oRmizHoMnjYVTGpCUz-JPnpdf8S2-Qxvow0p1Q_0tMEC9Dp8jC/pub?embedded=true'
+                title='Hướng dẫn sử dụng CMIS - HLV'
+                width='100%'
+                height='100%'
+                style={{
+                  border: 'none',
+                  display: 'block'
+                }}
+                loading='lazy'
+                allowFullScreen
+              />
+            )}
+          </>
         </Box>
       </CardContent>
     </Card>
