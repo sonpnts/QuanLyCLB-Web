@@ -51,8 +51,11 @@ import { hasPermission } from '@/utils/permissionUtils'
 import { hasAdminRole } from '@/utils/roleUtils'
 import { formatDateVN } from '@/utils/dateTime'
 import CheckInView from '@views/apps/check-in'
+import { isAdmin } from '@/utils/constants'
 
 const formatMoney = (value: number) => new Intl.NumberFormat('vi-VN').format(value)
+
+
 
 const formatSmallDate = (value?: string | null) => formatDateVN(value, '')
 
@@ -184,7 +187,7 @@ const PendingRequests = ({ items }: { items: NonNullable<DashboardSystemNotifica
 const DashboardHome = () => {
 
   const { auth } = useAuth()
-
+  const admin = isAdmin(auth?.roles)
   const canViewCheckin = hasPermission(auth?.permissions, 'CheckIn.Create')
 
   const [stats, setStats] = useState<DashboardStatisticsDto | null>(null)
@@ -354,17 +357,17 @@ const DashboardHome = () => {
               <CardContent className='flex items-center justify-between flex-wrap gap-3'>
                 <Box className='flex items-center gap-3 flex-wrap'>
                   <Typography variant='h6'>Dashboard tổng quan</Typography>
-                  <Button
-                    component={Link}
-                    href='/apps/invoice/cancel-requests'
-                    size='small'
-                    variant={pendingInvoiceCancelCount > 0 ? 'contained' : 'outlined'}
-                    color={pendingInvoiceCancelCount > 0 ? 'error' : 'secondary'}
-                    startIcon={<i className='ri-file-reduce-line' />}
-                  >
-                    Hủy biên lai (/apps/invoice/cancel-requests)
-                    {pendingInvoiceCancelCount > 0 ? ` · ${pendingInvoiceCancelCount} chờ duyệt` : ''}
-                  </Button>
+                  {/*<Button*/}
+                  {/*  component={Link}*/}
+                  {/*  href='/apps/invoice/cancel-requests'*/}
+                  {/*  size='small'*/}
+                  {/*  variant={pendingInvoiceCancelCount > 0 ? 'contained' : 'outlined'}*/}
+                  {/*  color={pendingInvoiceCancelCount > 0 ? 'error' : 'secondary'}*/}
+                  {/*  startIcon={<i className='ri-file-reduce-line' />}*/}
+                  {/*>*/}
+                  {/*  Hủy biên lai (/apps/invoice/cancel-requests)*/}
+                  {/*  {pendingInvoiceCancelCount > 0 ? ` · ${pendingInvoiceCancelCount} chờ duyệt` : ''}*/}
+                  {/*</Button>*/}
                 </Box>
                 <FormControl size='small' sx={{ minWidth: 230 }}>
                   <InputLabel>Chọn tháng</InputLabel>
@@ -474,7 +477,7 @@ const DashboardHome = () => {
         </Grid>
       )}
 
-      {canViewCheckin && (
+      {!admin && canViewCheckin && (
         <Grid size={{ xs: 12 }}>
           <CheckInView />
         </Grid>

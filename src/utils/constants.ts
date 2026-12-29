@@ -1,3 +1,5 @@
+import { hasAdminRole } from './roleUtils'
+
 // Day of Week Constants
 export const DAY_OF_WEEK_OPTIONS = [
   { value: 0, label: 'Chủ nhật' },
@@ -35,4 +37,8 @@ export const getStatusLabel = (isActive: boolean): string => {
 // Helper function to get status color for Chip
 export const getStatusColor = (isActive: boolean): 'success' | 'error' => {
   return isActive ? 'success' : 'error'
+}
+
+export const isAdmin = (roles?: string[]): boolean => {
+  return hasAdminRole(roles)
 }
