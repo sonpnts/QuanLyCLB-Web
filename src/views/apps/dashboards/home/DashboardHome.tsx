@@ -48,11 +48,9 @@ import ViewStudentDrawer from '@/views/apps/student/list/ViewStudentDrawer'
 import CustomAvatar from '@core/components/mui/Avatar'
 import { useAuth } from '@/contexts/authContext'
 import { hasPermission } from '@/utils/permissionUtils'
-import { hasAdminRole, isAdminRoleName } from '@/utils/roleUtils'
+import { hasAdminRole } from '@/utils/roleUtils'
 import { formatDateVN } from '@/utils/dateTime'
 import CheckInView from '@views/apps/check-in'
-
-const formatMoney = (value: number) => new Intl.NumberFormat('vi-VN').format(value)
 
 const formatSmallDate = (value?: string | null) => formatDateVN(value, '')
 
@@ -188,21 +186,24 @@ const DashboardHome = () => {
   const canViewCheckin = hasPermission(auth?.permissions, 'CheckIn.Create')
 
   const [stats, setStats] = useState<DashboardStatisticsDto | null>(null)
-  const [revenue, setRevenue] = useState<RevenueStatisticsDto[]>([])
-  const [studentStats, setStudentStats] = useState<StudentStatisticsDto | null>(null)
-  const [attendanceStats, setAttendanceStats] = useState<AttendanceStatisticsDto | null>(null)
+  const [, setRevenue] = useState<RevenueStatisticsDto[]>([])
+  const [, setStudentStats] = useState<StudentStatisticsDto | null>(null)
+  const [, setAttendanceStats] = useState<AttendanceStatisticsDto | null>(null)
   const [systemNotifications, setSystemNotifications] = useState<DashboardSystemNotificationsDto | null>(null)
   const [studentMonthStats, setStudentMonthStats] = useState<StudentMonthStatisticsDto | null>(null)
   const [loading, setLoading] = useState(true)
+
   const [studentListDialog, setStudentListDialog] = useState<{
     open: boolean
     title: string
     list: StudentMonthListItemDto[]
   }>({ open: false, title: '', list: [] })
+
   const [sortConfig, setSortConfig] = useState<{ key: 'code' | 'fullName' | 'className'; direction: 'asc' | 'desc' }>({
     key: 'fullName',
     direction: 'asc'
   })
+
   const [viewStudentOpen, setViewStudentOpen] = useState(false)
   const [selectedStudent, setSelectedStudent] = useState<StudentType | null>(null)
 
@@ -216,6 +217,7 @@ const DashboardHome = () => {
     () => hasPermission(auth?.permissions, 'Dashboard.Admin.View') || hasAdminRole(auth?.roles),
     [auth?.permissions, auth?.roles]
   )
+
   const isAdmin = useMemo(
     () => hasAdminRole(auth?.roles),
     [auth?.roles]
@@ -279,7 +281,8 @@ const DashboardHome = () => {
   useEffect(() => {
     if (!canViewNotifications) {
       setSystemNotifications(null)
-      return
+      
+return
     }
 
     const loadNotifications = async () => {
@@ -332,11 +335,6 @@ const DashboardHome = () => {
     load()
   }, [selectedMonth, canViewAdminDashboard])
 
-  const pendingInvoiceCancelCount = useMemo(
-    () => (systemNotifications?.pendingItems ?? []).filter(item => item.moduleKey === 'InvoiceCancellation').length,
-    [systemNotifications?.pendingItems]
-  )
-
   if (loading) {
     return (
       <Box className='flex items-center justify-center' sx={{ minHeight: 420 }}>
@@ -346,7 +344,6 @@ const DashboardHome = () => {
   }
 
   const [yearText, monthText] = selectedMonth.split('-')
-  const monthlyRevenue = stats?.monthlyRevenue ?? 0
 
   return (
     <Grid container spacing={6}>

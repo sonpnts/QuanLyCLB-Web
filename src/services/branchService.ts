@@ -85,4 +85,6 @@ class BranchService {
   }
 }
 
-export default new BranchService()
+const branchService = new BranchService()
+
+export default branchService

@@ -146,7 +146,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'createBulkManualAttendance', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -240,7 +241,8 @@ return { success: true, data: [] }
       }
     } catch (error) {
       logger.error('AttendanceService', 'getMyRecentAttendance', error)
-      return { success: false, data: [], message: 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: [], message: 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -259,7 +261,8 @@ return { success: true, data: [] }
       }
     } catch (error) {
       logger.error('AttendanceService', 'getUserAttendanceDetail', error)
-      return { success: false, data: null, message: 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: null, message: 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -362,7 +365,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data, message: apiResponse.message }
     } catch (error: any) {
       logger.error('AttendanceService', 'generateAttendanceReport', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -371,6 +375,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       const response = await apiClient.get<any>(API_ENDPOINTS.attendance.adminHistoryList, {
         params: { month, year }
       })
+
       const apiResponse = response.data
 
       if (!apiResponse.isSuccess) {
@@ -380,7 +385,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data || [], message: apiResponse.message }
     } catch (error: any) {
       logger.error('AttendanceService', 'getAttendanceHistoryList', error)
-      return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -389,6 +395,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       const response = await apiClient.get<any>(API_ENDPOINTS.attendance.myHistory, {
         params: { month, year }
       })
+
       const apiResponse = response.data
 
       if (!apiResponse.isSuccess) {
@@ -398,7 +405,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data || [], message: apiResponse.message }
     } catch (error: any) {
       logger.error('AttendanceService', 'getMyAttendanceHistory', error)
-      return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -414,7 +422,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data || [], message: apiResponse.message }
     } catch (error: any) {
       logger.error('AttendanceService', 'getReportHistory', error)
-      return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -423,10 +432,13 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       const response = await apiClient.get(API_ENDPOINTS.attendance.reportDownload(reportId), {
         responseType: 'blob'
       })
-      return response.data
+
+      
+return response.data
     } catch (error) {
       logger.error('AttendanceService', 'downloadReport', error)
-      return null
+      
+return null
     }
   }
 
@@ -441,6 +453,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
   }): Promise<ResponseResult<MakeupTicketListResponse>> {
     try {
       const queryParams: any = {}
+
       if (params?.page) queryParams.page = params.page
       if (params?.pageSize) queryParams.pageSize = params.pageSize
       if (params?.status) queryParams.status = params.status
@@ -462,7 +475,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'getMakeupTickets', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -476,6 +490,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
   }): Promise<ResponseResult<MakeupTicketListResponse>> {
     try {
       const queryParams: any = {}
+
       if (params?.page) queryParams.page = params.page
       if (params?.pageSize) queryParams.pageSize = params.pageSize
       if (params?.status) queryParams.status = params.status
@@ -496,7 +511,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'getMyMakeupTickets', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -509,6 +525,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       const response = await apiClient.get<any>(`${API_ENDPOINTS.attendance.tickets}/available-schedules`, {
         params: { month: params.month, year: params.year, ticketType: params.ticketType }
       })
+
       const apiResponse = response.data
 
       if (!apiResponse.isSuccess) {
@@ -521,7 +538,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'getAvailableSchedulesForMakeup', error)
-      return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -541,7 +559,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'createMakeupTicket', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -561,7 +580,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'approveMakeupTicket', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -571,6 +591,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
   }): Promise<ResponseResult<any[]>> {
     try {
       const queryParams: any = {}
+
       if (params?.fromDate) queryParams.fromDate = params.fromDate
       if (params?.toDate) queryParams.toDate = params.toDate
 
@@ -582,13 +603,16 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
 
       const data = apiResponse.data
-      return {
+
+      
+return {
         success: true,
         data: data?.records || data || []
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'getUnassignedAttendances', error)
-      return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -598,6 +622,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
   }): Promise<ResponseResult<any[]>> {
     try {
       const queryParams: any = {}
+
       if (params?.month) queryParams.month = params.month
       if (params?.year) queryParams.year = params.year
 
@@ -614,7 +639,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       }
     } catch (error: any) {
       logger.error('AttendanceService', 'getMissedSessions', error)
-      return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: [], message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -627,6 +653,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
   }): Promise<ResponseResult<any>> {
     try {
       const queryParams: any = {}
+
       if (params?.month) queryParams.month = params.month
       if (params?.year) queryParams.year = params.year
       if (params?.userId) queryParams.userId = params.userId
@@ -643,7 +670,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceService', 'getAdminAllRecords', error)
-      return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -658,6 +686,7 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
   }): Promise<ResponseResult<any>> {
     try {
       const queryParams: any = {}
+
       if (params?.month) queryParams.month = params.month
       if (params?.year) queryParams.year = params.year
       if (params?.fromDate) queryParams.fromDate = params.fromDate
@@ -676,7 +705,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceService', 'getAdminAllPairs', error)
-      return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -700,7 +730,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data, message: apiResponse.message }
     } catch (error: any) {
       logger.error('AttendanceService', 'updateAttendanceTime', error)
-      return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -716,7 +747,8 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data, message: apiResponse.message }
     } catch (error: any) {
       logger.error('AttendanceService', 'cancelAttendanceRecord', error)
-      return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -732,9 +764,12 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
       return { success: true, data: apiResponse.data, message: apiResponse.message }
     } catch (error: any) {
       logger.error('AttendanceService', 'getPayrollPeriod', error)
-      return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, data: null, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 }
 
-export default new AttendanceService()
+const attendanceService = new AttendanceService()
+
+export default attendanceService

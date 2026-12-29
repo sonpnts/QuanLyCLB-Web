@@ -294,4 +294,6 @@ return { success: true, data: [] }
   }
 }
 
-export default new InstructorService()
+const instructorService = new InstructorService()
+
+export default instructorService

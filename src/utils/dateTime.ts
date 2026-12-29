@@ -87,7 +87,9 @@ export const toLocalDateString = (date?: Date): string => {
   const y = d.getFullYear()
   const m = pad2(d.getMonth() + 1)
   const day = pad2(d.getDate())
-  return `${y}-${m}-${day}`
+
+  
+return `${y}-${m}-${day}`
 }
 
 export const toLocalISOString = (date?: Date): string => {
@@ -98,5 +100,7 @@ export const toLocalISOString = (date?: Date): string => {
   const hh = pad2(d.getHours())
   const mm = pad2(d.getMinutes())
   const ss = pad2(d.getSeconds())
-  return `${y}-${m}-${day}T${hh}:${mm}:${ss}`
+
+  
+return `${y}-${m}-${day}T${hh}:${mm}:${ss}`
 }

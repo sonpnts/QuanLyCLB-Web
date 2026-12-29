@@ -20,11 +20,12 @@ import Switch from '@mui/material/Switch'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
+import Box from '@mui/material/Box'
+
 import { useNotification } from '@/contexts/notificationContext'
 import beltExamService from '@/services/beltExamService'
 import type { ExamSessionType, ExamType } from '@/types/apps/beltExamTypes'
 import { examTypeLabels } from '@/types/apps/beltExamTypes'
-import Box from '@mui/material/Box'
 
 type Props = {
   open: boolean

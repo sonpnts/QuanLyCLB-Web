@@ -27,8 +27,8 @@ import { useNotification } from '@/contexts/notificationContext'
 
 // Cấu hình hiển thị theo trạng thái audit (khớp với RbacAuditService phía backend)
 const STATUS_CONFIG: Record<RbacAuditStatus, { label: string; color: 'success' | 'error' | 'warning' | 'info'; chipOrder: number }> = {
-  BlockedNoRole: { label: 'Chưa gán role (bị chặn 403)', color: 'error', chipOrder: 0 },
-  Unmapped: { label: 'Chưa đăng ký RBAC', color: 'warning', chipOrder: 1 },
+  BlockedNoRole: { label: 'Bị chặn 403 (permission chưa có role)', color: 'error', chipOrder: 0 },
+  Unmapped: { label: 'Chưa kiểm soát theo role', color: 'warning', chipOrder: 1 },
   Unknown: { label: 'Không xác định', color: 'info', chipOrder: 2 },
   Ok: { label: 'Đã phân quyền', color: 'success', chipOrder: 3 }
 }
@@ -94,8 +94,8 @@ const RbacAuditPanel = () => {
       <Box className='flex items-center gap-3 mb-4 flex-wrap'>
         <Chip label={`Tổng số endpoint: ${summary.totalEndpoints}`} variant='tonal' color='primary' />
         <Chip label={`Đã phân quyền: ${summary.ok}`} color='success' variant='tonal' />
-        <Chip label={`Chưa gán role (bị chặn 403): ${summary.blockedNoRole}`} color='error' variant='tonal' />
-        <Chip label={`Chưa đăng ký RBAC: ${summary.unmapped}`} color='warning' variant='tonal' />
+        <Chip label={`Bị chặn 403 (permission chưa có role): ${summary.blockedNoRole}`} color='error' variant='tonal' />
+        <Chip label={`Chưa kiểm soát theo role: ${summary.unmapped}`} color='warning' variant='tonal' />
         <Chip label={`Không xác định: ${summary.unknown}`} color='info' variant='tonal' />
         <Button variant='outlined' startIcon={<i className='ri-refresh-line' />} onClick={loadAudit} disabled={loading}>
           {loading ? 'Đang kiểm tra...' : 'Kiểm tra lại'}
@@ -104,15 +104,16 @@ const RbacAuditPanel = () => {
 
       {summary.blockedNoRole > 0 && (
         <Alert severity='error' className='mb-3'>
-          Có <strong>{summary.blockedNoRole}</strong> API đã đăng ký trong bảng Functions nhưng chưa gán
-          role/permission nào — mọi request sẽ bị chặn 403. Hãy gán role hoặc permission cho các chức năng tương ứng.
+          Có <strong>{summary.blockedNoRole}</strong> API có function đã gán permission nhưng permission chưa được
+          giao cho role nào — mọi request sẽ bị chặn 403. Hãy gán role cho permission tương ứng trong tab &quot;Phân quyền Role&quot;.
         </Alert>
       )}
 
       {summary.unmapped > 0 && (
         <Alert severity='warning' className='mb-3'>
-          Có <strong>{summary.unmapped}</strong> API chưa đăng ký trong bảng Functions — hiện chỉ yêu cầu đăng
-          nhập, chưa kiểm soát theo role. Nếu muốn siết chặt, hãy đăng ký chúng trong tab &quot;Quản lý Function&quot;.
+          Có <strong>{summary.unmapped}</strong> API chưa được kiểm soát theo role (chưa đăng ký trong bảng Functions,
+          hoặc đã đăng ký nhưng chưa gán permission) — hiện chỉ yêu cầu đăng nhập. Nếu muốn siết chặt, hãy đăng ký và
+          gán permission trong tab &quot;Quản lý Function&quot;.
         </Alert>
       )}
 

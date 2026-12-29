@@ -70,6 +70,7 @@ return
 
   useEffect(() => {
     void loadSummary()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   if (!reportPermissions.canView) {

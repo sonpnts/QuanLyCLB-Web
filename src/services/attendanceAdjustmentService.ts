@@ -85,7 +85,8 @@ class AttendanceAdjustmentService {
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'getMyAdjustments', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -99,7 +100,8 @@ class AttendanceAdjustmentService {
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'getAllAdjustments', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -113,7 +115,8 @@ class AttendanceAdjustmentService {
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'getById', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -127,7 +130,8 @@ class AttendanceAdjustmentService {
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'create', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -141,7 +145,8 @@ class AttendanceAdjustmentService {
       return { success: true }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'cancel', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -155,7 +160,8 @@ class AttendanceAdjustmentService {
       return { success: true }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'approve', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -169,7 +175,8 @@ class AttendanceAdjustmentService {
       return { success: true }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'reject', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -183,7 +190,8 @@ class AttendanceAdjustmentService {
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'getPendingCount', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -197,7 +205,8 @@ class AttendanceAdjustmentService {
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'getMyPendingCount', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -206,6 +215,7 @@ class AttendanceAdjustmentService {
       const response = await apiClient.get<any>(API_ENDPOINTS.attendanceAdjustments.canCreate, {
         params: { adjustmentDate }
       })
+
       const apiResponse = response.data
 
       if (!apiResponse.isSuccess) return { success: false, message: apiResponse.message }
@@ -213,7 +223,8 @@ class AttendanceAdjustmentService {
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('AttendanceAdjustmentService', 'canCreateAdjustment', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 }

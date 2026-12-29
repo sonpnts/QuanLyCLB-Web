@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+
 import Grid from '@mui/material/Grid2'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -8,7 +9,7 @@ import Typography from '@mui/material/Typography'
 import Box from '@mui/material/Box'
 import Avatar from '@mui/material/Avatar'
 
-import webPushService from '@/services/webPushService'
+import { webPushService } from '@/services/webPushService'
 
 interface Props {
   refreshTrigger: number
@@ -31,6 +32,7 @@ export const WebPushOverviewCards: React.FC<Props> = ({ refreshTrigger }) => {
         ])
 
         let subsCount = 0
+
         if (subsRes.status === 'fulfilled' && subsRes.value.data) {
           subsCount = subsRes.value.data.length
         }
@@ -42,6 +44,7 @@ export const WebPushOverviewCards: React.FC<Props> = ({ refreshTrigger }) => {
 
         if (histRes.status === 'fulfilled' && histRes.value.data) {
           const items = histRes.value.data.items || []
+
           items.forEach(it => {
             if (it.status === 'Sent') sent++
             if (it.status === 'Scheduled') scheduled++

@@ -33,8 +33,7 @@ import RbacAuditPanel from './RbacAuditPanel'
 import {
   RBAC_ACTION_LABELS,
   RBAC_ACTION_ORDER,
-  getModuleDisplayName,
-  getModuleSupportedActions,
+  buildModuleLabelMap,
   getPermissionModuleFromCode,
   type RbacAction
 } from '@/utils/rbac'
@@ -156,6 +155,9 @@ const PermissionMatrix = () => {
     () => Object.keys(functionMatrix).filter(id => !equal(functionMatrix[id], functionMatrixOriginal[id])),
     [functionMatrix, functionMatrixOriginal]
   )
+
+  // Nhãn module lấy tự động từ dữ liệu DB (Functions gắn menu + tên Permission), không hardcode
+  const moduleLabels = useMemo(() => buildModuleLabelMap(functions, permissions), [functions, permissions])
 
   const moduleRows = useMemo(() => {
     const rowMap: Record<string, Partial<Record<ActionKey, CanonicalRbacPermissionDto>>> = {}
@@ -383,17 +385,16 @@ const PermissionMatrix = () => {
                     <tr key={row.module} className={`border-t ${index % 2 ? 'bg-action-hover' : ''}`}>
                       <td className='p-3'>
                         <Typography variant='body2' className='font-semibold'>
-                          {getModuleDisplayName(row.module)}
+                          {moduleLabels[row.module] || row.module}
                         </Typography>
                         <Typography variant='caption' color='text.secondary'>
                           {row.module}
                         </Typography>
                       </td>
                       {RBAC_ACTION_ORDER.map(action => {
-                        const supportedActions = getModuleSupportedActions(row.module)
                         const permission = row.actions[action]
 
-                        if (!supportedActions.includes(action) || !permission) {
+                        if (!permission) {
                           return (
                             <td key={`${row.module}-${action}`} className='text-center p-3'>
                               -
@@ -481,7 +482,7 @@ const PermissionMatrix = () => {
                       <tr key={permission.permissionId} className={`border-t ${index % 2 ? 'bg-action-hover' : ''}`}>
                         <td className='p-3'>
                           <Typography variant='body2' className='font-semibold'>
-                            {getModuleDisplayName(moduleCode)}
+                            {moduleLabels[moduleCode] || moduleCode}
                           </Typography>
                           <Typography variant='caption' color='text.secondary'>
                             {RBAC_ACTION_LABELS[action as ActionKey] || action}
@@ -491,7 +492,7 @@ const PermissionMatrix = () => {
                         <td className='p-3'>
                           <Typography variant='body2'>{permission.permissionName}</Typography>
                           <Typography variant='caption' color='text.secondary'>
-                            {getModuleDisplayName(moduleCode)} - {RBAC_ACTION_LABELS[action as ActionKey] || action}
+                            {moduleLabels[moduleCode] || moduleCode} - {RBAC_ACTION_LABELS[action as ActionKey] || action}
                           </Typography>
                         </td>
                         <td className='p-3 text-center'>

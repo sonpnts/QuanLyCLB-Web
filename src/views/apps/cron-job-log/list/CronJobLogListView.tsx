@@ -86,7 +86,8 @@ export default function CronJobLogListView() {
         setRows([])
         setTotalCount(0)
         showNotification(response.message || 'Không thể tải nhật kí cronjob.', 'error')
-        return
+        
+return
       }
 
       setRows(response.data.items || [])
@@ -118,7 +119,8 @@ export default function CronJobLogListView() {
               (action === 'zns' ? 'Không thể chạy job ZNS học phí.' : 'Không thể chạy đồng bộ federation.'),
             'error'
           )
-          return
+          
+return
         }
 
         showNotification(

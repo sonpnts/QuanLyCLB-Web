@@ -261,6 +261,7 @@ return true
   const loadCollectionsForMode = useCallback(async (): Promise<InstructorClassCollectionType[]> => {
     if (filters.statisticsMode === 'instructor') {
       if (!filters.instructorId) return []
+
       const response = await financeService.getClassCollectionsByInstructor(
         filters.instructorId,
         filters.fromDate || undefined,

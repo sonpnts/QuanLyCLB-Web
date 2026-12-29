@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+
 import Alert from '@mui/material/Alert'
 
 import Button from '@mui/material/Button'
@@ -21,7 +22,6 @@ import studentService from '@/services/studentService'
 import { useNotification } from '@/contexts/notificationContext'
 import MemberCodeField from '@/components/member/MemberCodeField'
 import type { MemberInfo } from '@/components/member/MemberCodeField'
-import StudentZaloLinkPromptDialog from '@/components/student/StudentZaloLinkPromptDialog'
 import { logger } from '@/utils/logger'
 
 type Props = {
@@ -48,8 +48,8 @@ const AddStudentDrawer = ({ open, handleClose, setData, classOptions = [], onStu
   const [formData, setFormData] = useState(initialForm)
   const [selectedClassId, setSelectedClassId] = useState('')
   const [loading, setLoading] = useState(false)
-  const [zaloPromptOpen, setZaloPromptOpen] = useState(false)
-  const [zaloPromptStudent, setZaloPromptStudent] = useState<StudentType | null>(null)
+  const [, setZaloPromptOpen] = useState(false)
+  const [, setZaloPromptStudent] = useState<StudentType | null>(null)
 
   const { showNotification } = useNotification()
 

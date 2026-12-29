@@ -2,6 +2,7 @@
 
 // MUI Imports
 import Script from 'next/script'
+
 import InitColorSchemeScript from '@mui/material/InitColorSchemeScript'
 
 // Third-party Imports

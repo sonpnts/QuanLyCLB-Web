@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useCallback } from 'react'
 
+import { useRouter } from 'next/navigation'
+
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
@@ -28,7 +30,6 @@ import DialogActions from '@mui/material/DialogActions'
 import Button from '@mui/material/Button'
 import Alert from '@mui/material/Alert'
 
-import { useRouter } from 'next/navigation'
 
 import attendanceService from '@/services/attendanceService'
 import { useAuth } from '@/contexts/authContext'
@@ -108,11 +109,14 @@ const InstructorHistoryView = () => {
     if (!currentUserId) return
 
     setLoading(true)
+
     try {
       const response = await attendanceService.getMyAttendanceHistory(selectedMonth, selectedYear)
+
       if (response.success && response.data) {
         const items = response.data as HistoryItem[]
         const myItem = items.find(i => i.userId === currentUserId) || null
+
         setHistoryItem(myItem)
       } else {
         setHistoryItem(null)
@@ -135,6 +139,7 @@ const InstructorHistoryView = () => {
 
     try {
       const response = await attendanceService.getUserAttendanceDetail(currentUserId, selectedMonth, selectedYear)
+
       if (response.success && response.data) {
         setDetailData(response.data)
       }

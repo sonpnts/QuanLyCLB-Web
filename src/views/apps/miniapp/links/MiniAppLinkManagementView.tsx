@@ -76,6 +76,7 @@ export default function MiniAppLinkManagementView() {
 
     try {
       const response = await miniAppLinkService.getClasses()
+
       setClasses(response.success && response.data ? response.data : [])
     } finally {
       setLoadingClasses(false)
@@ -96,6 +97,7 @@ export default function MiniAppLinkManagementView() {
       if (!response.success || !response.data) {
         setRows([])
         setTotalRecords(0)
+
         if (response.message) {
           showNotification(response.message, 'error')
         }
@@ -163,7 +165,8 @@ export default function MiniAppLinkManagementView() {
 
       if (!response.success) {
         showNotification(response.message || 'Không thể lưu số điện thoại Mini App.', 'error')
-        return
+        
+return
       }
 
       showNotification(
@@ -186,7 +189,8 @@ export default function MiniAppLinkManagementView() {
 
       if (!response.success) {
         showNotification(response.message || 'Không thể xóa số điện thoại Mini App.', 'error')
-        return
+        
+return
       }
 
       showNotification('Đã xóa số điện thoại Mini App.', 'success')

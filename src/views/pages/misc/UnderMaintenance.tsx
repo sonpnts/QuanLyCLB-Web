@@ -38,8 +38,10 @@ const UnderMaintenance = ({ mode }: { mode: Mode }) => {
 
   const checkServer = useCallback(async () => {
     setIsPinging(true)
+
     try {
       const ok = await pingServer(8000)
+
       setServerOnline(ok)
 
       if (ok) {
@@ -47,6 +49,7 @@ const UnderMaintenance = ({ mode }: { mode: Mode }) => {
           clearInterval(intervalRef.current)
           intervalRef.current = null
         }
+
         setTimeout(() => redirectToDashboard(), 800)
       }
     } catch {

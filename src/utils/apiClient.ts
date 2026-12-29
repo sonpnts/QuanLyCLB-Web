@@ -1,4 +1,4 @@
-import axios from 'axios'
+import { create } from 'axios'
 import type { AxiosError, AxiosRequestConfig } from 'axios'
 
 import { API_ENDPOINTS } from '@/constants/apiEndpoints'
@@ -24,11 +24,11 @@ const normalizeEndpoint = (endpoint: string) => {
 
 const REFRESH_ENDPOINT = normalizeEndpoint(API_ENDPOINTS.auth.refresh)
 
-const apiClient = axios.create({
+const apiClient = create({
   baseURL: API_BASE_URL
 })
 
-const refreshClient = axios.create({
+const refreshClient = create({
   baseURL: API_BASE_URL
 })
 
@@ -110,6 +110,7 @@ apiClient.interceptors.response.use(
         } catch (refreshError) {
           refreshPromise = null
           authStorage.clear()
+
           if (!isOnPublicPage()) {
             window.location.href = '/login'
           }

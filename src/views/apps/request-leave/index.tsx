@@ -81,7 +81,7 @@ const RequestLeaveView = () => {
   }, [loadSchedules])
 
   // Format date range string
-  const formatDateRange = () => {
+  const formatDateRange = useCallback(() => {
     if (!startDate) return ''
 
     if (!endDate || startDate.toDateString() === endDate.toDateString()) {
@@ -96,7 +96,7 @@ const RequestLeaveView = () => {
     const timeStr = allDay ? '' : ` (${startTime} - ${endTime})`
 
     return `${startStr} đến ${endStr}${timeStr}`
-  }
+  }, [startDate, endDate, allDay, startTime, endTime])
 
   // Handle request leave
   const handleRequestLeave = useCallback(async () => {
@@ -178,10 +178,6 @@ const RequestLeaveView = () => {
     useSchedule,
     selectedScheduleId,
     startDate,
-    endDate,
-    startTime,
-    endTime,
-    allDay,
     reason,
     schedules,
     showNotification,

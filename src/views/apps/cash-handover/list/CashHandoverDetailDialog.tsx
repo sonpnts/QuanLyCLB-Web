@@ -51,8 +51,10 @@ const CashHandoverDetailDialog = ({ open, data, onClose }: Props) => {
     if (!data) return
 
     setLoadingInvoices(true)
+
     try {
       const response = await cashHandoverService.getInvoicesByHandover(data.id)
+
       if (response.success && response.data) {
         setInvoices(response.data)
       }
@@ -64,12 +66,14 @@ const CashHandoverDetailDialog = ({ open, data, onClose }: Props) => {
   const handleToggleInvoices = async () => {
     if (showInvoices) {
       setShowInvoices(false)
-      return
+      
+return
     }
 
     if (invoices.length === 0) {
       await loadInvoices()
     }
+
     setShowInvoices(true)
   }
 

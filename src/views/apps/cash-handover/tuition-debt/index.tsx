@@ -28,10 +28,6 @@ import { useAuth } from '@/contexts/authContext'
 import { hasAdminRole } from '@/utils/roleUtils'
 import useStudentViewDrawer from '@/views/apps/student/list/useStudentViewDrawer'
 
-const currentYear = new Date().getFullYear()
-const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-const YEARS = Array.from({ length: 5 }, (_, i) => currentYear - i)
-
 const formatCurrency = (value: number) => value.toLocaleString('vi-VN') + 'đ'
 
 const TuitionDebtReportView = () => {
@@ -44,10 +40,9 @@ const TuitionDebtReportView = () => {
   const [loading, setLoading] = useState(false)
   const [data, setData] = useState<any>(null)
   const [classOptions, setClassOptions] = useState<{ id: string; name: string }[]>([])
-  const [branchOptions, setBranchOptions] = useState<{ id: string; name: string }[]>([])
 
   const [classId, setClassId] = useState<string>('')
-  const [branchId, setBranchId] = useState<string>('')
+  const [branchId] = useState<string>('')
   const [sortBy, setSortBy] = useState<string>('months')
   const [sortDescending, setSortDescending] = useState<boolean>(true)
 
@@ -55,23 +50,28 @@ const TuitionDebtReportView = () => {
     const loadOptions = async () => {
       if (isAdmin) {
         const classRes = await classService.getClasses({ isActive: true, pageSize: 1000 })
+
         if (classRes.success && classRes.data) {
           setClassOptions(classRes.data.map((c: any) => ({ id: c.id, name: c.code })))
         }
       } else if (userId) {
         const classRes = await classService.getClassesByUserId(userId)
+
         if (classRes.success && classRes.data) {
           setClassOptions(classRes.data.map((c: any) => ({ id: c.id, name: c.code })))
         }
       }
     }
+
     loadOptions()
   }, [isAdmin, userId])
 
   useEffect(() => {
     const branchSet = new Map<string, string>()
+
     classOptions.forEach(c => {
       const parts = c.name.split(' - ')
+
       if (parts.length > 1) {
         branchSet.set(c.id, parts[0])
       }
@@ -80,6 +80,7 @@ const TuitionDebtReportView = () => {
 
   const loadData = useCallback(async () => {
     setLoading(true)
+
     try {
       const response = await cashHandoverService.getTuitionDebtReport({
         classId: classId || undefined,
@@ -88,6 +89,7 @@ const TuitionDebtReportView = () => {
         sortBy,
         sortDescending
       })
+
       if (response.success && response.data) {
         setData(response.data)
       } else {
@@ -114,6 +116,7 @@ const TuitionDebtReportView = () => {
 
   const summaryByClass = data?.items?.reduce((acc: any[], item: any) => {
     const existing = acc.find((a: any) => a.classId === item.classId)
+
     if (existing) {
       existing.studentCount++
       existing.totalMonthsOwed += item.monthsOwed
@@ -127,12 +130,15 @@ const TuitionDebtReportView = () => {
         totalDebt: item.monthsOwed * item.tuitionFee
       })
     }
-    return acc
+
+    
+return acc
   }, []) || []
 
   const summaryByBranch = data?.items?.reduce((acc: any[], item: any) => {
     const key = item.branchName || 'Không xác định'
     const existing = acc.find((a: any) => a.name === key)
+
     if (existing) {
       existing.studentCount++
       existing.totalMonthsOwed += item.monthsOwed
@@ -145,7 +151,9 @@ const TuitionDebtReportView = () => {
         totalDebt: item.monthsOwed * item.tuitionFee
       })
     }
-    return acc
+
+    
+return acc
   }, []) || []
 
   return (

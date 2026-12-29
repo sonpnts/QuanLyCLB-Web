@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+
 import Grid from '@mui/material/Grid2'
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
@@ -8,7 +9,6 @@ import CardContent from '@mui/material/CardContent'
 import TextField from '@mui/material/TextField'
 import Button from '@mui/material/Button'
 import FormControl from '@mui/material/FormControl'
-import InputLabel from '@mui/material/InputLabel'
 import Select from '@mui/material/Select'
 import MenuItem from '@mui/material/MenuItem'
 import FormControlLabel from '@mui/material/FormControlLabel'
@@ -18,7 +18,6 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Alert from '@mui/material/Alert'
 import CircularProgress from '@mui/material/CircularProgress'
-import Chip from '@mui/material/Chip'
 import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
@@ -27,7 +26,7 @@ import Avatar from '@mui/material/Avatar'
 import Autocomplete from '@mui/material/Autocomplete'
 import Divider from '@mui/material/Divider'
 
-import webPushService from '@/services/webPushService'
+import { webPushService } from '@/services/webPushService'
 import branchService from '@/services/branchService'
 import classService from '@/services/classService'
 import userService from '@/services/userService'
@@ -88,11 +87,14 @@ export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) =>
         if (branchesRes.status === 'fulfilled' && branchesRes.value.data) {
           setBranchList(branchesRes.value.data)
         }
+
         if (classesRes.status === 'fulfilled' && classesRes.value.data) {
           setClassList(classesRes.value.data)
         }
+
         if (usersRes.status === 'fulfilled' && usersRes.value.data) {
           const list = (usersRes.value.data as any).items || usersRes.value.data
+
           setUserList(Array.isArray(list) ? list : [])
         }
       } catch (e) {
@@ -121,6 +123,7 @@ export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) =>
 
       try {
         const res = await webPushService.estimateSubscribers(targetType, targetIds)
+
         if (res.data) {
           setEstimateCount(res.data)
         }
@@ -144,24 +147,29 @@ export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) =>
 
     if (!title.trim()) {
       setFeedback({ type: 'error', message: 'Vui lòng nhập tiêu đề thông báo.' })
-      return
+      
+return
     }
 
     if (!body.trim()) {
       setFeedback({ type: 'error', message: 'Vui lòng nhập nội dung thông báo.' })
-      return
+      
+return
     }
 
     if (sendTiming === 'scheduled') {
       if (!scheduledAt) {
         setFeedback({ type: 'error', message: 'Vui lòng chọn thời gian lên lịch gửi.' })
-        return
+        
+return
       }
 
       const selectedDate = new Date(scheduledAt)
+
       if (selectedDate <= new Date()) {
         setFeedback({ type: 'error', message: 'Thời gian lên lịch phải ở tương lai.' })
-        return
+        
+return
       }
     }
 
@@ -173,6 +181,7 @@ export const WebPushComposeTab: React.FC<Props> = ({ onNotificationCreated }) =>
     setFeedback(null)
 
     let targetIds: string[] = []
+
     if (targetType === 'Role') {
       targetIds = selectedRoles
     } else if (targetType === 'Branch') {

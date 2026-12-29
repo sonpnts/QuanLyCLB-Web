@@ -144,6 +144,7 @@ class CashHandoverService {
 
       const payload = apiResponse.data
       const handovers = unwrapList(payload?.handovers ?? payload).map(toCashHandover)
+
       const outstandingInstructors: OutstandingInstructorType[] = Array.isArray(payload?.outstandingInstructors)
         ? payload.outstandingInstructors.map((item: any) => ({
             instructorId: String(item.instructorId || ''),
@@ -278,7 +279,8 @@ return { success: true, data: [] }
       return { success: true, data: apiResponse.data }
     } catch (error: any) {
       logger.error('CashHandoverService', 'getTuitionDebtReport', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -301,6 +303,7 @@ return { success: true, data: [] }
 
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement('a')
+
       link.href = url
       link.download = `NoHocPhi_${new Date().toISOString().slice(0, 10)}.xlsx`
       document.body.appendChild(link)
@@ -311,9 +314,12 @@ return { success: true, data: [] }
       return true
     } catch (error) {
       logger.error('CashHandoverService', 'exportTuitionDebtReport', error)
-      return false
+      
+return false
     }
   }
 }
 
-export default new CashHandoverService()
+const cashHandoverService = new CashHandoverService()
+
+export default cashHandoverService

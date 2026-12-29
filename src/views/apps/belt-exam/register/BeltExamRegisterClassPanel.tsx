@@ -41,7 +41,6 @@ import type {
   CreateRegistrationListItemRequest,
   EligibleStudentForExamType,
   ExamSessionType,
-  ExamType,
   RegistrationListItemType
 } from '@/types/apps/beltExamTypes'
 import type { StudentType } from '@/types/apps/studentTypes'
@@ -285,13 +284,6 @@ const BeltExamRegisterClassPanel = ({ session, coachId, onBack }: Props) => {
 
   const isStudentInCurrentList = (student: StudentRow) => currentRegistrationsByStudentId.has(student.studentId)
 
-  // Dùng để HIỂN THỊ trạng thái: kỳ thi 0đ coi như đã đóng
-  const isStudentPaidInCurrentList = (student: StudentRow) => {
-    if (isFreeExam) return true
-
-    return Boolean(currentRegistrationsByStudentId.get(student.studentId)?.isFeePaid)
-  }
-
   // Dùng để KHÓA: chỉ khóa khi kỳ thi có phí (> 0) và học viên đã đóng phí trong danh sách của mình
   const isStudentFeeLockedInCurrentList = (student: StudentRow) => {
     if (isFreeExam) return false
@@ -328,6 +320,7 @@ const BeltExamRegisterClassPanel = ({ session, coachId, onBack }: Props) => {
       prev.map(student => {
         // Đăng ký do HLV khác tạo không bị ảnh hưởng bởi chọn tất cả/bỏ tất cả
         if (isStudentRegisteredByOtherCoach(student)) return student
+
         // Chỉ giữ nguyên trạng thái đã tích khi bị khóa do đã đóng phí (kỳ thi có phí)
         if (isStudentFeeLockedInCurrentList(student)) return { ...student, selected: true }
         if (!checked) return { ...student, selected: false }
@@ -533,7 +526,6 @@ const BeltExamRegisterClassPanel = ({ session, coachId, onBack }: Props) => {
                   {students.map(student => {
                     const isRegisteredByOtherCoach = isStudentRegisteredByOtherCoach(student)
                     const isLockedByAnotherList = isStudentLockedByAnotherList(student)
-                    const isPaidInCurrentList = isStudentPaidInCurrentList(student)
                     const isFeeLockedInCurrentList = isStudentFeeLockedInCurrentList(student)
                     const isCurrentListStudent = isStudentInCurrentList(student)
                     const currentRegistration = currentRegistrationsByStudentId.get(student.studentId)

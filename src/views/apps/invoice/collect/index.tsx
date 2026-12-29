@@ -41,6 +41,7 @@ import useStudentViewDrawer from '@/views/apps/student/list/useStudentViewDrawer
 
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
 const YEARS = Array.from({ length: 3 }, (_, i) => new Date().getFullYear() + 1 - i)
+
 const toSafeNumber = (value: unknown): number => {
   const num = Number(value)
 
@@ -98,6 +99,7 @@ const PaymentCollectView = () => {
 
   useEffect(() => {
     loadSummary()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [month, year, isAdmin])
 
   const loadSummary = async () => {
@@ -123,6 +125,7 @@ const PaymentCollectView = () => {
 
   const toggleTuitionSection = (cls: ClassPaymentSummary) => {
     const key = `tuition-${cls.classId}`
+
     setExpanded(prev => ({ ...prev, [key]: !prev[key] }))
   }
 
@@ -151,6 +154,8 @@ const PaymentCollectView = () => {
 
         if (!matchName && !matchBranch) return false
       }
+
+
       // Filter theo chi nhánh
       if (branchFilter && cls.branchId !== branchFilter) return false
 
@@ -162,7 +167,9 @@ const PaymentCollectView = () => {
 
         if (totalUnpaid <= 0) return false
       }
-      return true
+
+      
+return true
     })
   }, [summary, searchQuery, branchFilter, unpaidOnlyFilter])
 

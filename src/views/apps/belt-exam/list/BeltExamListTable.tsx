@@ -33,8 +33,9 @@ import type { ColumnDef } from '@tanstack/react-table'
 
 import { useNotification } from '@/contexts/notificationContext'
 import beltExamService from '@/services/beltExamService'
-import { ExamSessionType, getEffectiveExamSessionStatus } from '@/types/apps/beltExamTypes'
-import { getEffectiveExamSessionStatusDisplay, examTypeLabels } from '@/types/apps/beltExamTypes'
+import type { ExamSessionType} from '@/types/apps/beltExamTypes';
+import { getEffectiveExamSessionStatus , getEffectiveExamSessionStatusDisplay, examTypeLabels } from '@/types/apps/beltExamTypes'
+
 import { fuzzyFilter } from '@/utils/tableHelpers'
 import tableStyles from '@core/styles/table.module.css'
 

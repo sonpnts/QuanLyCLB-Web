@@ -353,4 +353,6 @@ return { success: true, data: [] }
   }
 }
 
-export default new FinanceService()
+const financeService = new FinanceService()
+
+export default financeService

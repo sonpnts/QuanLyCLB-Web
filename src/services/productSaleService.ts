@@ -1,4 +1,4 @@
-﻿import { apiClient } from '@/utils/apiClient'
+import { apiClient } from '@/utils/apiClient'
 import { logger } from '@/utils/logger'
 import type { ProductSaleType } from '@/types/apps/productSaleTypes'
 import type { ResponseResult } from '@/types/common'
@@ -186,4 +186,6 @@ return { success: false, message: error?.response?.data?.message || 'Lỗi kết
   }
 }
 
-export default new ProductSaleService()
+const productSaleService = new ProductSaleService()
+
+export default productSaleService

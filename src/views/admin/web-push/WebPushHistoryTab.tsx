@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
+
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
@@ -29,7 +30,7 @@ import Select from '@mui/material/Select'
 import FormControl from '@mui/material/FormControl'
 import InputLabel from '@mui/material/InputLabel'
 
-import webPushService from '@/services/webPushService'
+import { webPushService } from '@/services/webPushService'
 import type { WebPushNotificationItem, WebPushNotificationDetail } from '@/services/webPushService'
 
 interface Props {
@@ -60,6 +61,7 @@ export const WebPushHistoryTab: React.FC<Props> = ({ refreshTrigger }) => {
 
   const fetchHistory = useCallback(async () => {
     setLoading(true)
+
     try {
       const res = await webPushService.getHistory({
         keyword: keyword.trim() || undefined,
@@ -88,8 +90,10 @@ export const WebPushHistoryTab: React.FC<Props> = ({ refreshTrigger }) => {
   const handleOpenDetail = async (id: string) => {
     setLoadingDetail(true)
     setDetailOpen(true)
+
     try {
       const res = await webPushService.getDetail(id)
+
       if (res.data) {
         setDetailItem(res.data)
       }
@@ -104,8 +108,10 @@ export const WebPushHistoryTab: React.FC<Props> = ({ refreshTrigger }) => {
     if (!window.confirm('Bạn có chắc chắn muốn hủy lịch gửi thông báo này?')) return
 
     setCancellingId(id)
+
     try {
       const res = await webPushService.cancelScheduled(id)
+
       if (res.success) {
         setActionFeedback('Đã hủy lịch gửi thông báo thành công.')
         fetchHistory()

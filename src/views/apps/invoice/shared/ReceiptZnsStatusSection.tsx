@@ -47,9 +47,6 @@ export const ReceiptZnsStatusSection = ({ znsStatus, znsLoading, compact = false
     )
   }
 
-  const mainLabel = znsStatus.isSent ? 'Đã gửi' : znsStatus.hasLog ? 'Gửi thất bại' : 'Chưa gửi'
-  const mainColor = znsStatus.isSent ? 'success' : znsStatus.hasLog ? 'error' : 'warning'
-
   return (
     <Box display='flex' flexDirection='column' gap={1} mt={compact ? 0 : 1}>
       <Box display='flex' alignItems='center' gap={1.5} flexWrap='wrap'>
@@ -64,7 +61,6 @@ export const ReceiptZnsStatusSection = ({ znsStatus, znsLoading, compact = false
         <Box display='flex' flexDirection='column' gap={0.5}>
           {znsStatus.monthlyStatuses.map(ms => {
             const monthColor = ms.isSent ? 'success' : ms.hasLog ? 'error' : 'warning'
-            const monthText = ms.isSent ? 'Đã gửi' : ms.hasLog ? 'Gửi thất bại' : 'Chưa gửi'
 
             return (
               <Box key={`${ms.forMonth}-${ms.forYear}`} display='flex' alignItems='center' gap={1.5} flexWrap='wrap'>

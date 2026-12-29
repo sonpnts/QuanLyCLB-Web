@@ -6,13 +6,16 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.trim() ?? ''
 
 export function isOnMaintenancePage(): boolean {
   if (typeof window === 'undefined') return false
-  return window.location.pathname === MAINTENANCE_URL
+  
+return window.location.pathname === MAINTENANCE_URL
 }
 
 export function isOnPublicPage(): boolean {
   if (typeof window === 'undefined') return false
   const path = window.location.pathname
-  return (
+
+  
+return (
     path === MAINTENANCE_URL ||
     path === '/' ||
     path.startsWith('/login') ||
@@ -32,7 +35,8 @@ export function setMaintenanceMode(active: boolean) {
 
 export function isInMaintenanceMode(): boolean {
   if (typeof window === 'undefined') return false
-  return sessionStorage.getItem(MAINTENANCE_KEY) === 'true'
+  
+return sessionStorage.getItem(MAINTENANCE_KEY) === 'true'
 }
 
 export function redirectToMaintenance() {

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { useRouter, useSearchParams } from 'next/navigation'
 
-import { toLocalISOString } from '@/utils/dateTime'
 
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
@@ -19,7 +18,6 @@ import FormControl from '@mui/material/FormControl'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Grid from '@mui/material/Grid2'
 import IconButton from '@mui/material/IconButton'
-import FormHelperText from '@mui/material/FormHelperText'
 import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
 import Paper from '@mui/material/Paper'
@@ -28,6 +26,8 @@ import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
+import { toLocalISOString } from '@/utils/dateTime'
+
 import { useAuth } from '@/contexts/authContext'
 import { useNotification } from '@/contexts/notificationContext'
 import classService from '@/services/classService'
@@ -35,7 +35,6 @@ import oneTimeFeeService from '@/services/oneTimeFeeService'
 import paymentService, { type ExamFeeOptionType, type TuitionDebtMonthType, type TuitionQuoteType } from '@/services/paymentService'
 import productService from '@/services/productService'
 import studentService from '@/services/studentService'
-import StudentZaloLinkPromptDialog from '@/components/student/StudentZaloLinkPromptDialog'
 import ReceiptPreviewDialog from '@/views/apps/invoice/preview/ReceiptPreviewDialog'
 import type { ClassType , ClassUserAssignment } from '@/types/apps/classTypes'
 import type { OneTimeFeeOptionType } from '@/types/apps/oneTimeFeeTypes'
@@ -173,7 +172,6 @@ const PaymentInvoiceCreateView = () => {
   const [proofFile, setProofFile] = useState<File | null>(null)
   const [proofPreview, setProofPreview] = useState<string | null>(null)
   const [draftInfo, setDraftInfo] = useState<ReturnType<typeof readPaymentInvoiceDraft>>(null)
-  const [zaloPromptOpen, setZaloPromptOpen] = useState(false)
   const [receiptPreviewOpen, setReceiptPreviewOpen] = useState(false)
   const [previewReceiptNumber, setPreviewReceiptNumber] = useState<string | null>(null)
   const [tuitionDebtMonths, setTuitionDebtMonths] = useState<TuitionDebtMonthType[]>([])
@@ -219,9 +217,11 @@ const PaymentInvoiceCreateView = () => {
     setProductRows([])
     setOtherFeeRows([])
     setIsGuest(false)
+
     if (proofPreview) {
       URL.revokeObjectURL(proofPreview)
     }
+
     setProofFile(null)
     setProofPreview(null)
   }
@@ -373,6 +373,7 @@ const PaymentInvoiceCreateView = () => {
 
       try {
         if (isMounted) setLoadingQuote(true)
+
         const quoteEntries = await Promise.all(
           tuitionMonths.map(async item => {
             const response = await paymentService.getTuitionQuote(form.classId, form.studentId, item.month, item.year, undefined)
@@ -463,6 +464,7 @@ const PaymentInvoiceCreateView = () => {
     return () => {
       isMounted = false
     }
+
     // Chỉ tải lại khi đổi lớp/học viên — KHÔNG phụ thuộc selectedExamRegistrationId
     // vì chính effect này set giá trị mặc định (tránh gọi API exam-fee-options 2 lần)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -597,18 +599,27 @@ const PaymentInvoiceCreateView = () => {
       productRows.reduce((sum, row) => {
         if (row.type === 'product') {
           const product = products.find(item => item.id === row.productId)
+
           if (!product) return sum
-          return sum + getProductRowUnitPrice(product, row) * Number(row.quantity || 0)
+          
+return sum + getProductRowUnitPrice(product, row) * Number(row.quantity || 0)
         } else {
           const bundle = bundles.find(b => b.id === row.bundleId)
+
           if (!bundle) return sum
+
           const comboItemsTotal = row.items.reduce((itemSum, item) => {
             const product = products.find(p => p.id === item.productId)
+
             if (!product) return itemSum
             const unitPrice = Math.max(0, getProductUnitPrice(product, item.productVariantId) - Number(item.bundleDiscountAmount || 0))
-            return itemSum + unitPrice * Number(item.quantity || 0)
+
+            
+return itemSum + unitPrice * Number(item.quantity || 0)
           }, 0)
-          return sum + comboItemsTotal
+
+          
+return sum + comboItemsTotal
         }
       }, 0),
     [productRows, products, bundles]
@@ -626,6 +637,7 @@ const PaymentInvoiceCreateView = () => {
 
   const tuitionPayableAmount = tuitionMonthSummaries.reduce((sum, item) => sum + Number(item.quote?.finalAmount || 0), 0)
   const examFeeAmount = Number(selectedExamOption?.feeAmount || 0)
+
   const invoiceTotalGrossAmount =
     (form.tuitionEnabled ? tuitionPayableAmount : 0) +
     (form.examEnabled ? examFeeAmount : 0) +
@@ -676,11 +688,13 @@ const PaymentInvoiceCreateView = () => {
 
   const handleComboChange = (rowId: string, bundleId: string) => {
     const selectedBundle = bundles.find(item => item.id === bundleId)
+
     if (!selectedBundle) {
       setProductRows(prev =>
         prev.map(row => (row.id === rowId && row.type === 'combo' ? { ...row, bundleId: '', items: [] } : row))
       )
-      return
+      
+return
     }
 
     const items = selectedBundle.items.map(item => {
@@ -712,9 +726,13 @@ const PaymentInvoiceCreateView = () => {
           const nextItems = row.items.map(item =>
             item.productId === productId ? { ...item, productVariantId } : item
           )
-          return { ...row, items: nextItems }
+
+          
+return { ...row, items: nextItems }
         }
-        return row
+
+        
+return row
       })
     )
   }
@@ -747,7 +765,7 @@ const PaymentInvoiceCreateView = () => {
   }
 
   const updateOtherFeeRow = (id: string, payload: Partial<OtherFeeRow>) => {
-    setOtherFeeRows(prev => otherFeeRows.map(row => (row.id === id ? { ...row, ...payload } : row)))
+    setOtherFeeRows(prev => prev.map(row => (row.id === id ? { ...row, ...payload } : row)))
   }
 
   const removeOtherFeeRow = (id: string) => {
@@ -865,6 +883,7 @@ return
         }
       } else {
         const bundle = bundles.find(b => b.id === row.bundleId)
+
         if (!bundle) continue
 
         for (const item of row.items) {
@@ -880,6 +899,7 @@ return
           const lineDiscountReason = lineDiscountAmount > 0 ? `Combo: ${bundle.name}` : undefined
 
           const quantity = Math.max(1, Number(item.quantity || 1))
+
           for (let index = 0; index < quantity; index += 1) {
             items.push({
               type: PAYMENT_TYPE_BUY_PRODUCT,
@@ -931,6 +951,7 @@ return
       }
 
       const discountAmountVal = Number(form.discountAmount || 0)
+
       if (items.length === 1) {
         const single = items[0]
 
@@ -1214,7 +1235,9 @@ return
                             checked={isGuest}
                             onChange={event => {
                               const checked = event.target.checked
+
                               setIsGuest(checked)
+
                               if (checked) {
                                 tuitionTouchedRef.current = false
                                 setTuitionQuotes({})
@@ -1267,6 +1290,7 @@ return
                           disabled={isGuest}
                           onChange={event => {
                             const classId = String(event.target.value)
+
                             tuitionTouchedRef.current = false
                             setTuitionQuotes({})
                             setTuitionMonths([createTuitionMonthRow()])
@@ -1302,6 +1326,7 @@ return
                           disabled={isGuest || !form.classId}
                           onChange={event => {
                             const studentId = String(event.target.value)
+
                             if (studentId === '') {
                               setSelectedStudent(null)
                               tuitionTouchedRef.current = false
@@ -1320,6 +1345,7 @@ return
                               setSelectedOneTimeFees({})
                             } else {
                               const matched = students.find(item => item.id === studentId) || null
+
                               setSelectedStudent(matched)
                               tuitionTouchedRef.current = false
                               setTuitionQuotes({})
@@ -1646,7 +1672,6 @@ return
                         if (row.type === 'product') {
                           const product = products.find(item => item.id === row.productId)
                           const variants = getActiveProductVariants(product)
-                          const selectedVariant = getProductVariant(product, row.productVariantId)
                           const availableStock = getAvailableProductStock(product, row.productVariantId)
                           const unitPrice = getProductRowUnitPrice(product, row)
                           const rowTotal = unitPrice * Number(row.quantity || 0)
@@ -1748,12 +1773,14 @@ return
                             </Stack>
                           )
                         } else {
-                          const bundle = bundles.find(item => item.id === row.bundleId)
                           const comboItemsTotal = row.items.reduce((sum, item) => {
                             const product = products.find(p => p.id === item.productId)
+
                             if (!product) return sum
                             const price = Math.max(0, getProductUnitPrice(product, item.productVariantId) - item.bundleDiscountAmount)
-                            return sum + price * item.quantity
+
+                            
+return sum + price * item.quantity
                           }, 0)
 
                           return (
@@ -1796,7 +1823,6 @@ return
                                   {row.items.map(item => {
                                     const product = products.find(p => p.id === item.productId)
                                     const variants = getActiveProductVariants(product)
-                                    const selectedVariant = getProductVariant(product, item.productVariantId)
                                     const availableStock = getAvailableProductStock(product, item.productVariantId)
                                     const unitPrice = Math.max(0, getProductUnitPrice(product, item.productVariantId) - item.bundleDiscountAmount)
                                     const rowTotal = unitPrice * item.quantity
@@ -1826,7 +1852,9 @@ return
                                                 ) : (
                                                   variants.map(variant => {
                                                     const canSelect = Number(variant.stockQuantity || 0) > 0
-                                                    return (
+
+                                                    
+return (
                                                       <MenuItem key={variant.id} value={variant.id} disabled={!canSelect}>
                                                         {variant.label} - {formatCurrency(Number(product.unitPrice || 0) + Number(variant.additionalPrice || 0))} - còn {Number(variant.stockQuantity || 0)}
                                                         {!canSelect ? ' - Hết hàng' : ''}

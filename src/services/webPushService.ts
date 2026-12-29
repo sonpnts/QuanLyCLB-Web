@@ -84,7 +84,9 @@ export interface TargetSubscribersCount {
 class WebPushService {
   async getConfig(): Promise<ResponseResult<WebPushConfig>> {
     const res = await apiClient.get<ResponseResult<WebPushConfig>>(API_ENDPOINTS.webpush.config)
-    return res.data
+
+    
+return res.data
   }
 
   async estimateSubscribers(targetType: string, targetIds?: string[]): Promise<ResponseResult<TargetSubscribersCount>> {
@@ -92,7 +94,9 @@ class WebPushService {
       API_ENDPOINTS.webpush.subscribersCount,
       { targetType, targetIds }
     )
-    return res.data
+
+    
+return res.data
   }
 
   async sendOrSchedule(payload: WebPushSendPayload): Promise<ResponseResult<{ notificationId: string }>> {
@@ -100,12 +104,16 @@ class WebPushService {
       API_ENDPOINTS.webpush.send,
       payload
     )
-    return res.data
+
+    
+return res.data
   }
 
   async cancelScheduled(id: string): Promise<ResponseResult<null>> {
     const res = await apiClient.post<ResponseResult<null>>(API_ENDPOINTS.webpush.cancel(id))
-    return res.data
+
+    
+return res.data
   }
 
   async getHistory(params?: WebPushFilterParams): Promise<ResponseResult<{ items: WebPushNotificationItem[]; totalCount: number; totalPages: number }>> {
@@ -113,12 +121,16 @@ class WebPushService {
       API_ENDPOINTS.webpush.history,
       { params }
     )
-    return res.data
+
+    
+return res.data
   }
 
   async getDetail(id: string): Promise<ResponseResult<WebPushNotificationDetail>> {
     const res = await apiClient.get<ResponseResult<WebPushNotificationDetail>>(API_ENDPOINTS.webpush.detail(id))
-    return res.data
+
+    
+return res.data
   }
 
   async getSubscriptions(pageIndex: number = 1, pageSize: number = 50): Promise<ResponseResult<WebPushSubscriptionItem[]>> {
@@ -126,7 +138,9 @@ class WebPushService {
       API_ENDPOINTS.webpush.subscriptions,
       { params: { pageIndex, pageSize } }
     )
-    return res.data
+
+    
+return res.data
   }
 }
 

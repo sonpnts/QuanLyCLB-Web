@@ -10,7 +10,8 @@ import Typography from '@mui/material/Typography'
 import TextField from '@mui/material/TextField'
 import FormControl from '@mui/material/FormControl'
 import InputLabel from '@mui/material/InputLabel'
-import Select, { SelectChangeEvent } from '@mui/material/Select'
+import type { SelectChangeEvent } from '@mui/material/Select';
+import Select from '@mui/material/Select'
 import MenuItem from '@mui/material/MenuItem'
 import Checkbox from '@mui/material/Checkbox'
 import ListItemText from '@mui/material/ListItemText'
@@ -52,6 +53,7 @@ const CreateTicketView = () => {
     try {
       setLoadingSchedules(true)
       const response = await scheduleService.getSchedules({ IsActive: true })
+
       if (response.success && response.data) {
         setSchedules(response.data)
       } else {
@@ -69,25 +71,31 @@ const CreateTicketView = () => {
 
   const handleScheduleChange = (event: SelectChangeEvent<string[]>) => {
     const value = event.target.value
+
     setSelectedScheduleIds(typeof value === 'string' ? value.split(',') : value)
   }
 
   const handleCreateTicket = useCallback(async () => {
     if (!auth?.user?.id) {
       showNotification('Bạn chưa đăng nhập.', 'error')
-      return
+      
+return
     }
+
     if (selectedScheduleIds.length === 0) {
       showNotification('Vui lòng chọn ít nhất một lịch học.', 'error')
-      return
+      
+return
     }
 
     setLoading(true)
+
     try {
       const ticketTypeLabel = TICKET_TYPES.find(t => t.value === ticketType)?.label || ''
       const formattedReason = reason ? `[${ticketTypeLabel.toUpperCase()}] ${reason}` : `[${ticketTypeLabel.toUpperCase()}]`
 
       let successCount = 0, failCount = 0
+
       for (const scheduleId of selectedScheduleIds) {
         const response = await attendanceService.createTicket({
           classScheduleId: scheduleId,
@@ -96,6 +104,7 @@ const CreateTicketView = () => {
           createdBy: auth.user.fullName || undefined,
           createdByUserId: auth.user.id
         })
+
         if (response.success) successCount++; else failCount++
       }
 
@@ -104,6 +113,7 @@ const CreateTicketView = () => {
       } else {
         showNotification(`Thành công: ${successCount}, Thất bại: ${failCount}`, 'warning')
       }
+
       setSelectedScheduleIds([])
       setReason('')
     } catch (error) {

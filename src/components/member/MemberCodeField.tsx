@@ -73,7 +73,7 @@ return undefined
 const MemberCodeField = ({ value, onChange, onMemberInfoConfirmed, locked = false, active = true, helperText }: Props) => {
   const [searchOpen, setSearchOpen] = useState(false)
   const [lookupResult, setLookupResult] = useState<FederationMemberDto | null>(null)
-  const [lastLookedUpCode, setLastLookedUpCode] = useState<string>('')
+  const [, setLastLookedUpCode] = useState<string>('')
 
   const inputRef = useRef<HTMLInputElement>(null)
 

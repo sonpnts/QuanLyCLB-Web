@@ -132,7 +132,8 @@ const StudentTuitionDiscountApprovalsPage = () => {
 
       if (!res.success) {
         showNotification(res.message || 'Không cập nhật được', 'error')
-        return
+        
+return
       }
 
       showNotification(res.message || 'Đã cập nhật', 'success')
@@ -155,7 +156,8 @@ const StudentTuitionDiscountApprovalsPage = () => {
 
       if (!res.success) {
         showNotification(res.message || 'Không xóa được cấu hình', 'error')
-        return
+        
+return
       }
 
       showNotification(res.message || 'Đã xóa cấu hình giảm học phí', 'success')
@@ -307,7 +309,8 @@ const StudentTuitionDiscountApprovalsPage = () => {
             onPageChange={(_event, newPage) => {
               if (tab === 0) {
                 setPendingPage(newPage)
-                return
+                
+return
               }
 
               setHistoryPage(newPage)
@@ -319,7 +322,8 @@ const StudentTuitionDiscountApprovalsPage = () => {
               if (tab === 0) {
                 setPendingRowsPerPage(nextValue)
                 setPendingPage(0)
-                return
+                
+return
               }
 
               setHistoryRowsPerPage(nextValue)

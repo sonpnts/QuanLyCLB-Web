@@ -184,10 +184,12 @@ return
         }
 
         const nextAvailableDates = buildAttendanceDateOptions(scheduleDays)
+
         const preferredDate =
           preferredDateOverride && isDateMatchingScheduleDay(preferredDateOverride, scheduleDays)
             ? preferredDateOverride
             : pickPreferredDate(nextAvailableDates)
+
         const resolvedDates = preferredDate ? ensureDateOption(nextAvailableDates, preferredDate) : nextAvailableDates
 
         setAvailableDates(resolvedDates)
@@ -245,7 +247,8 @@ return
 
       if (preselectedClassId && classes.some(cls => cls.classId === preselectedClassId)) {
         await loadClassAttendanceContext(preselectedClassId, undefined, preselectedDate || undefined)
-        return
+        
+return
       }
 
       const today = getTodayDateString()

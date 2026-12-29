@@ -111,4 +111,6 @@ class MiniAppLinkService {
   }
 }
 
-export default new MiniAppLinkService()
+const miniAppLinkService = new MiniAppLinkService()
+
+export default miniAppLinkService

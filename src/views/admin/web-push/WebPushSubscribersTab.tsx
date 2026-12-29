@@ -1,10 +1,10 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+
 import Card from '@mui/material/Card'
 import CardHeader from '@mui/material/CardHeader'
 import CardContent from '@mui/material/CardContent'
-import Typography from '@mui/material/Typography'
 import Table from '@mui/material/Table'
 import TableBody from '@mui/material/TableBody'
 import TableCell from '@mui/material/TableCell'
@@ -13,10 +13,9 @@ import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
 import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
-import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 
-import webPushService from '@/services/webPushService'
+import { webPushService } from '@/services/webPushService'
 import type { WebPushSubscriptionItem } from '@/services/webPushService'
 
 export const WebPushSubscribersTab: React.FC = () => {
@@ -25,8 +24,10 @@ export const WebPushSubscribersTab: React.FC = () => {
 
   const fetchSubscribers = async () => {
     setLoading(true)
+
     try {
       const res = await webPushService.getSubscriptions(1, 100)
+
       if (res.data) {
         setSubscribers(res.data)
       }

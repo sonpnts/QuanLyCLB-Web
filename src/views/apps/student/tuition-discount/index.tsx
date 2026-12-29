@@ -27,7 +27,6 @@ import { formatDateTimeVN } from '@/utils/dateTime'
 import useStudentViewDrawer from '@/views/apps/student/list/useStudentViewDrawer'
 
 const formatVnd = (value: number) => `${Math.round(value || 0).toLocaleString('vi-VN')}đ`
-const toMonthValue = (month?: number | null, year?: number | null) => (month && year ? `${year}-${String(month).padStart(2, '0')}` : '')
 
 const parseMonthValue = (value: string) => {
   if (!value) return {}
@@ -71,6 +70,7 @@ const StudentTuitionDiscountPage = () => {
 
     try {
       const res = await studentService.getMyTuitionDiscountRequests({ pageSize: 50 })
+
       setRows(res.data || [])
     } finally {
       setLoadingRows(false)
@@ -89,7 +89,8 @@ const StudentTuitionDiscountPage = () => {
 
       if (!keyword) {
         setStudentOptions([])
-        return
+        
+return
       }
 
       const res = await studentService.getStudents({ keyword, isSuspended: false, pageSize: 20 })
@@ -135,7 +136,8 @@ const StudentTuitionDiscountPage = () => {
 
       if (!res.success) {
         showNotification(res.message || 'Không gửi được yêu cầu', 'error')
-        return
+        
+return
       }
 
       showNotification(res.message || 'Đã gửi yêu cầu', 'success')

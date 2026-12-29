@@ -33,7 +33,6 @@ import Tooltip from '@mui/material/Tooltip'
 import Tab from '@mui/material/Tab'
 import Tabs from '@mui/material/Tabs'
 import Checkbox from '@mui/material/Checkbox'
-import ListItemText from '@mui/material/ListItemText'
 import Divider from '@mui/material/Divider'
 
 import attendanceService from '@/services/attendanceService'
@@ -49,8 +48,10 @@ const currentMonth = new Date().getMonth() + 1
 
 const getDefaultFromDate = () => {
   const d = new Date()
+
   d.setMonth(d.getMonth() - 2)
-  return toLocalDateString(d)
+  
+return toLocalDateString(d)
 }
 
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
@@ -175,9 +176,12 @@ const AdminAttendanceHistoryView = () => {
     if (!fromDate || !toDate || fromDate > toDate) {
       setPairs([])
       setTotalCount(0)
-      return
+      
+return
     }
+
     setLoading(true)
+
     try {
       const response = await attendanceService.getAdminAllPairs({
         fromDate,
@@ -186,8 +190,10 @@ const AdminAttendanceHistoryView = () => {
         pageNumber: page + 1,
         pageSize: rowsPerPage
       })
+
       if (response.success && response.data) {
         const paged = response.data as PagedData
+
         setPairs(paged.items || [])
         setTotalCount(paged.totalCount || 0)
       } else {
@@ -203,6 +209,7 @@ const AdminAttendanceHistoryView = () => {
 
   const loadUsers = useCallback(async () => {
     const response = await userService.getUsers({ Role: 'Coach', IsActive: true, PageSize: 500 })
+
     if (response.success && response.data) {
       setUserOptions(response.data.map((u: any) => ({ id: u.id || u.userId, fullName: u.fullName || u.userName })))
     }
@@ -212,9 +219,11 @@ const AdminAttendanceHistoryView = () => {
 
   const loadReportHistory = useCallback(async () => {
     setLoadingReports(true)
+
     try {
       const response = await attendanceService.getReportHistory()
       const reports = response.success && response.data ? response.data : []
+
       reports.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
       setReportHistory(reports)
     } finally {
@@ -226,9 +235,11 @@ const AdminAttendanceHistoryView = () => {
 
   const handleDownloadReport = async (reportId: string, fileName: string) => {
     const blob = await attendanceService.downloadReport(reportId)
+
     if (blob) {
       const url = window.URL.createObjectURL(blob)
       const a = document.createElement('a')
+
       a.href = url
       a.download = fileName
       document.body.appendChild(a)
@@ -244,17 +255,22 @@ const AdminAttendanceHistoryView = () => {
     setLoadingExcel(true)
     setReportExcelData(null)
     setReportActiveSheet(0)
+
     try {
       const blob = await attendanceService.downloadReport(report.id)
+
       if (blob) {
         const XLSX = await import('xlsx')
         const arrayBuffer = await blob.arrayBuffer()
         const workbook = XLSX.read(arrayBuffer, { type: 'array' })
         const data: Record<string, any[][]> = {}
+
         for (const sheetName of workbook.SheetNames) {
           const sheet = workbook.Sheets[sheetName]
+
           data[sheetName] = XLSX.utils.sheet_to_json(sheet, { header: 1 }) as any[][]
         }
+
         setReportExcelData({ sheets: workbook.SheetNames, data })
       }
     } catch {
@@ -275,7 +291,9 @@ const AdminAttendanceHistoryView = () => {
       const d = String(vnTime.getUTCDate()).padStart(2, '0')
       const hh = String(vnTime.getUTCHours()).padStart(2, '0')
       const mm = String(vnTime.getUTCMinutes()).padStart(2, '0')
-      return `${y}-${m}-${d}T${hh}:${mm}`
+
+      
+return `${y}-${m}-${d}T${hh}:${mm}`
     }
 
     setEditCheckInAt(toLocalInput(pair.checkInAt))
@@ -291,6 +309,7 @@ const AdminAttendanceHistoryView = () => {
         : { success: true, data: [] }
 
       const classList = (classesRes.data || []).map((c: any) => ({ id: c.id, code: c.code, name: c.name, branchId: c.branchId || '' }))
+
       setEditClasses(classList)
     } catch {
       setEditClasses([])
@@ -302,6 +321,7 @@ const AdminAttendanceHistoryView = () => {
   const handleSaveEdit = async () => {
     if (!editPair || !editCheckInAt) return
     setSaving(true)
+
     try {
       const result = await attendanceService.updateAttendanceTime({
         id: editPair.id,
@@ -312,6 +332,7 @@ const AdminAttendanceHistoryView = () => {
         newCheckOutBranchId: editCheckOutBranchId || null,
         newCheckOutClassId: editCheckOutClassId || null
       })
+
       if (result.success) {
         showNotification('Đã cập nhật chấm công', 'success')
         setEditOpen(false)
@@ -327,8 +348,10 @@ const AdminAttendanceHistoryView = () => {
   const confirmCancel = async () => {
     if (!cancelTarget) return
     setCancelling(true)
+
     try {
       const result = await attendanceService.cancelAttendanceRecord(cancelTarget.id)
+
       if (result.success) {
         showNotification('Đã hủy lượt chấm công', 'success')
         setCancelTarget(null)
@@ -351,13 +374,19 @@ const AdminAttendanceHistoryView = () => {
   }
 
   const loadAddClasses = useCallback(async (userId: string) => {
-    if (!userId) { setAddClasses([]); return }
+    if (!userId) { setAddClasses([]); 
+
+return }
+
     setAddLoading(true)
+
     try {
       const response = await classService.getClassesByUserId(userId)
+
       const classes = (response.data || []).flatMap((c: any) => {
         const items: ClassOption[] = []
         const schedules = c.schedules || []
+
         if (schedules.length === 0) {
           items.push({ classId: c.id, code: c.code || '', name: c.name || '', dayOfWeek: -1, startTime: '', endTime: '', branchName: c.branchName || '' })
         } else {
@@ -365,8 +394,11 @@ const AdminAttendanceHistoryView = () => {
             items.push({ classId: c.id, code: c.code || '', name: c.name || '', dayOfWeek: Number(s.dayOfWeek), startTime: s.startTime || '', endTime: s.endTime || '', branchName: s.branch?.name || c.branchName || '' })
           }
         }
-        return items
+
+        
+return items
       })
+
       setAddClasses(classes)
     } finally {
       setAddLoading(false)
@@ -376,16 +408,24 @@ const AdminAttendanceHistoryView = () => {
   useEffect(() => { if (addUserId) loadAddClasses(addUserId) }, [addUserId, loadAddClasses])
 
   const loadMissingDates = useCallback(async () => {
-    if (!addUserId || !addSelectedClassId || !fromDate || !toDate || fromDate > toDate) { setAddMissingDates([]); return }
+    if (!addUserId || !addSelectedClassId || !fromDate || !toDate || fromDate > toDate) { setAddMissingDates([]); 
+
+return }
+
     const classSchedules = addClasses.filter(c => c.classId === addSelectedClassId && c.dayOfWeek >= 0)
-    if (classSchedules.length === 0) { setAddMissingDates([]); return }
+
+    if (classSchedules.length === 0) { setAddMissingDates([]); 
+
+return }
 
     const existingDates = new Set<string>()
     const attResponse = await attendanceService.getAdminAllPairs({ userId: addUserId, fromDate, toDate, pageSize: 500 })
+
     if (attResponse.success && attResponse.data?.items) {
       for (const p of attResponse.data.items) {
         const dt = new Date(p.checkInAt)
         const vnTime = new Date(dt.getTime() + 7 * 60 * 60 * 1000)
+
         existingDates.add(`${vnTime.getUTCFullYear()}-${String(vnTime.getUTCMonth() + 1).padStart(2, '0')}-${String(vnTime.getUTCDate()).padStart(2, '0')}`)
       }
     }
@@ -401,11 +441,14 @@ const AdminAttendanceHistoryView = () => {
     for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
       const dow = d.getDay()
       const matched = classSchedules.find(c => c.dayOfWeek === dow)
+
       if (!matched) continue
       const dateStr = toLocalDateString(d)
+
       if (existingDates.has(dateStr)) continue
       missing.push({ date: dateStr, dayOfWeek: dow, classId: matched.classId, className: matched.name, startTime: matched.startTime, endTime: matched.endTime, branchName: matched.branchName, checkInTime: matched.startTime || '08:00', checkOutTime: matched.endTime || '10:00' })
     }
+
     setAddMissingDates(missing)
     setAddSelectedDates(new Set(missing.map(m => m.date)))
   }, [addUserId, addSelectedClassId, addClasses, fromDate, toDate])
@@ -413,7 +456,11 @@ const AdminAttendanceHistoryView = () => {
   useEffect(() => { if (addUserId && addSelectedClassId) loadMissingDates() }, [addUserId, addSelectedClassId, loadMissingDates])
 
   const toggleAddDate = (date: string) => {
-    setAddSelectedDates(prev => { const next = new Set(prev); if (next.has(date)) next.delete(date); else next.add(date); return next })
+    setAddSelectedDates(prev => { const next = new Set(prev);
+
+ if (next.has(date)) next.delete(date); else next.add(date); 
+
+return next })
   }
 
   const toggleAddAll = () => {
@@ -424,20 +471,26 @@ const AdminAttendanceHistoryView = () => {
   const handleSaveAdd = async () => {
     if (!addUserId || addSelectedDates.size === 0) return
     setAddSaving(true)
+
     try {
       const items: { classId?: string; userId: string; occurredAt: string; attendanceType: number; status: number; notes: string }[] = []
+
       for (const item of addMissingDates.filter(m => addSelectedDates.has(m.date))) {
         const ciTime = item.checkInTime.length > 5 ? item.checkInTime.slice(0, 5) : item.checkInTime
         const coTime = item.checkOutTime.length > 5 ? item.checkOutTime.slice(0, 5) : item.checkOutTime
+
         items.push({ classId: item.classId, userId: addUserId, occurredAt: `${item.date}T${ciTime}:00+07:00`, attendanceType: 0, status: 0, notes: `Thêm bởi Admin - ${item.className}` })
         items.push({ classId: item.classId, userId: addUserId, occurredAt: `${item.date}T${coTime}:00+07:00`, attendanceType: 1, status: 0, notes: `Thêm bởi Admin - ${item.className}` })
       }
+
       const result = await attendanceService.createBulkManualAttendance({ items })
+
       if (result.success) {
         showNotification(result.message || `Đã thêm thành công`, 'success')
       } else {
         showNotification(result.message || 'Thất bại', 'error')
       }
+
       setAddOpen(false)
       loadPairs()
     } finally {
@@ -445,17 +498,14 @@ const AdminAttendanceHistoryView = () => {
     }
   }
 
-  const handleSelectAllPayrollUsers = (checked: boolean) => {
-    if (checked) setSelectedUserIds(new Set(pairs.map(p => p.userId)))
-    else setSelectedUserIds(new Set())
-  }
-
   const handleGenerate = async () => {
     setGenerating(true)
     setGenerateResult(null)
+
     try {
       const userIds = selectedUserIds.size > 0 ? Array.from(selectedUserIds) : undefined
       const response = await attendanceService.generateAttendanceReport({ userIds, month: dialogMonth, year: dialogYear, sendEmail })
+
       setGenerateResult(response)
       if (response.success) loadReportHistory()
     } finally {
@@ -470,6 +520,7 @@ const AdminAttendanceHistoryView = () => {
       // Kỳ lương có thể theo ngày tùy chỉnh (vd: 26 tháng trước - 25 tháng này) nên ưu tiên lấy theo khoảng ngày của kỳ lương
       const periodRes = await attendanceService.getPayrollPeriod({ month, year })
       const period = periodRes.success ? periodRes.data : null
+
       if (period?.fromDate && period?.toDate) {
         params.fromDate = String(period.fromDate).slice(0, 10)
         params.toDate = String(period.toDate).slice(0, 10)
@@ -479,13 +530,17 @@ const AdminAttendanceHistoryView = () => {
       }
 
       const response = await attendanceService.getAdminAllPairs(params)
+
       if (response.success && response.data) {
         const allPairs = response.data.items || []
         const uniqueUsers = new Map<string, string>()
+
         for (const p of allPairs) {
           if (!uniqueUsers.has(p.userId)) uniqueUsers.set(p.userId, p.userName)
         }
+
         const users = Array.from(uniqueUsers.entries()).map(([id, fullName]) => ({ id, fullName }))
+
         setAllUsers(users)
         setSelectedUserIds(prev => new Set([...prev].filter(id => users.some(u => u.id === id))))
       } else {
@@ -517,13 +572,17 @@ const AdminAttendanceHistoryView = () => {
   const addSelectedClassName = useMemo(() => {
     if (!addSelectedClassId) return ''
     const cls = addClasses.find(c => c.classId === addSelectedClassId)
-    return cls ? cls.code : ''
+
+    
+return cls ? cls.code : ''
   }, [addSelectedClassId, addClasses])
 
   const uniqueAddClasses = useMemo(() => {
     const map = new Map<string, ClassOption>()
+
     for (const c of addClasses) { if (c.dayOfWeek >= 0 && !map.has(c.classId)) map.set(c.classId, c) }
-    return Array.from(map.values())
+    
+return Array.from(map.values())
   }, [addClasses])
 
   return (
@@ -765,9 +824,12 @@ const AdminAttendanceHistoryView = () => {
               <Select value={editCheckInClassId} label='Lớp vào'
                 onChange={e => {
                   const classId = e.target.value
+
                   setEditCheckInClassId(classId)
+
                   if (classId) {
                     const matched = editClasses.find(c => c.id === classId)
+
                     if (matched?.branchId) setEditCheckInBranchId(matched.branchId)
                   }
                 }}>
@@ -784,9 +846,12 @@ const AdminAttendanceHistoryView = () => {
               <Select value={editCheckOutClassId} label='Lớp ra'
                 onChange={e => {
                   const classId = e.target.value
+
                   setEditCheckOutClassId(classId)
+
                   if (classId) {
                     const matched = editClasses.find(c => c.id === classId)
+
                     if (matched?.branchId) setEditCheckOutBranchId(matched.branchId)
                   }
                 }}>
@@ -920,7 +985,9 @@ const AdminAttendanceHistoryView = () => {
                   {allUsers.map(user => (
                     <Box key={user.id} sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 1, py: 0.5, borderBottom: 1, borderColor: 'divider' }}>
                       <Checkbox checked={selectedUserIds.has(user.id)}
-                        onChange={e => { const next = new Set(selectedUserIds); if (e.target.checked) next.add(user.id); else next.delete(user.id); setSelectedUserIds(next) }} />
+                        onChange={e => { const next = new Set(selectedUserIds);
+
+ if (e.target.checked) next.add(user.id); else next.delete(user.id); setSelectedUserIds(next) }} />
                       <Typography variant='body2' fontWeight={500}>{user.fullName}</Typography>
                     </Box>
                   ))}

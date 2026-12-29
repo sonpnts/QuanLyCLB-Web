@@ -77,7 +77,7 @@ const CheckInView = () => {
   const userId = auth?.user?.id ?? null
 
   const [currentTime, setCurrentTime] = useState<Date>(getVietnamNow())
-  const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null)
+  const [, setLocation] = useState<{ latitude: number; longitude: number } | null>(null)
   const [locationError, setLocationError] = useState<string | null>(null)
   const [isRequestingLocation, setIsRequestingLocation] = useState(false)
   const [isCheckingIn, setIsCheckingIn] = useState(false)
@@ -108,8 +108,10 @@ const CheckInView = () => {
 
   const loadRecentAttendances = useCallback(async () => {
     setLoadingRecent(true)
+
     try {
       const response = await attendanceService.getMyRecentAttendance(5)
+
       if (response.success && response.data) {
         setRecentAttendances(response.data)
       }
@@ -170,7 +172,7 @@ const CheckInView = () => {
     // permissions.query for geolocation or return wrong states. Probe with
     // a lightweight getCurrentPosition to detect the real availability.
     try {
-      await new Promise<void>((resolve, reject) => {
+      await new Promise<void>(resolve => {
         navigator.geolocation.getCurrentPosition(
           () => resolve(),
           (err) => {
@@ -473,10 +475,13 @@ const CheckInView = () => {
   const isLatestIncompleteCheckIn = useCallback(() => {
     if (recentAttendances.length === 0) return false
     const latest = recentAttendances[0]
+
     if (latest.attendanceType !== AttendanceType.CheckIn) return false
     const latestDate = new Date(latest.checkedInAt)
     const today = getVietnamNow()
-    return (
+
+    
+return (
       latestDate.getFullYear() === today.getFullYear() &&
       latestDate.getMonth() === today.getMonth() &&
       latestDate.getDate() === today.getDate()

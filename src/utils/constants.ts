@@ -1,5 +1,4 @@
 // Day of Week Constants
-import { useMemo } from 'react'
 import { hasAdminRole } from '@/utils/roleUtils'
 
 export const DAY_OF_WEEK_OPTIONS = [

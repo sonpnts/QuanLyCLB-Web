@@ -208,6 +208,7 @@ return { success: true, message: apiResponse.message }
 return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
+
   /**
    * GET /api/menu/rbac-audit (AdminOnly)
    * Kiểm tra phân quyền đồng loạt toàn bộ API: so từng endpoint với bảng Functions.

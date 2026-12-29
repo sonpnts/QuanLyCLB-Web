@@ -19,7 +19,7 @@ import HorizontalFooter from '@components/layout/horizontal/Footer'
 import Customizer from '@core/components/customizer'
 import ScrollToTop from '@core/components/scroll-to-top'
 import AuthGuard from '@/hocs/AuthGuard'
-import WebPushOnboardingPopup from '@/components/notifications/WebPushOnboardingPopup'
+import { WebPushOnboardingPopup } from '@/components/notifications/WebPushOnboardingPopup'
 
 // Util Imports
 import { getMode, getSystemMode } from '@core/utils/serverHelpers'

@@ -2,8 +2,6 @@
 
 import { useState } from 'react'
 
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import MDEditor from '@uiw/react-md-editor'
 import '@uiw/react-md-editor/markdown-editor.css'
 import '@uiw/react-markdown-preview/markdown.css'
@@ -40,6 +38,7 @@ const AddExamSessionDrawer = ({ open, handleClose, setData }: Props) => {
     examFee: '',
     examType: 'Regular' as ExamType
   })
+
   const [loading, setLoading] = useState(false)
   const { showNotification } = useNotification()
 

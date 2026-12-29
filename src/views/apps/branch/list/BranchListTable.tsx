@@ -232,7 +232,7 @@ const BranchListTable = ({ tableData }: { tableData?: BranchType[] }) => {
         )
       })
     ],
-    [data, filteredData, showNotification, setData, setLoading, handleDelete, handleRestore, handleEdit]
+    [handleDelete, handleRestore, handleEdit]
   )
 
   // Table

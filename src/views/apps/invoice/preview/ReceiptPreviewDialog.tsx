@@ -22,7 +22,6 @@ import { apiClient } from '@/utils/apiClient'
 import RequestCancelInvoiceDialog from '@/views/apps/invoice/shared/RequestCancelInvoiceDialog'
 import {
   ReceiptZnsRetryButton,
-  ReceiptZnsStatusSection,
   shouldStopReceiptZnsPolling
 } from '@/views/apps/invoice/shared/ReceiptZnsStatusSection'
 

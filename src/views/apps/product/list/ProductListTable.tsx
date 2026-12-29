@@ -38,7 +38,7 @@ import productService from '@/services/productService'
 import type { GetProductsParams } from '@/services/productService'
 import { useNotification } from '@/contexts/notificationContext'
 import { useAuth } from '@/contexts/authContext'
-import useConfirmAction from '@/hooks/useConfirmAction'
+import { useConfirmAction } from '@/hooks/useConfirmAction'
 import { buildModulePermissionMap } from '@/utils/rbac'
 
 import AddProductDrawer from './AddProductDrawer'
@@ -306,6 +306,7 @@ return
     }
 
     return nextColumns
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productPermissions.canDelete, productPermissions.canUpdate])
 
   const table = useReactTable({

@@ -68,7 +68,7 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
   const [showLateStudents, setShowLateStudents] = useState(false)
   const [deductions, setDeductions] = useState<DeductionRow[]>([])
   const [invoiceListOpen, setInvoiceListOpen] = useState(false)
-  const [selectedClassId, setSelectedClassId] = useState<string>('')
+  const [, setSelectedClassId] = useState<string>('')
   const [selectedClassName, setSelectedClassName] = useState('')
   const [classInvoices, setClassInvoices] = useState<InvoiceSummaryType[]>([])
   const [loadingInvoices, setLoadingInvoices] = useState(false)
@@ -95,6 +95,7 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
       try {
         if (isAdmin) {
           const instructorRes = await userService.getCoaches()
+
           if (mounted && instructorRes.success && instructorRes.data) {
             setInstructors(instructorRes.data)
             setFormData(prev => ({
@@ -112,7 +113,8 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
     }
 
     if (open) loadReferences()
-    return () => { mounted = false }
+    
+return () => { mounted = false }
   }, [open, auth?.user.id, showNotification, isAdmin])
 
   useEffect(() => {
@@ -121,10 +123,12 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
     const loadCollections = async () => {
       if (!open) return
       setLoading(true)
+
       try {
         const response = formData.instructorId
           ? await financeService.getClassCollectionsByInstructor(formData.instructorId)
           : await financeService.getMyClassCollections()
+
         if (mounted && response.success && response.data) {
           setCollections(response.data)
         } else if (mounted) {
@@ -138,7 +142,8 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
     }
 
     loadCollections()
-    return () => { mounted = false }
+    
+return () => { mounted = false }
   }, [open, formData.instructorId])
 
   useEffect(() => {
@@ -146,8 +151,10 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
 
     const loadLateStudents = async () => {
       if (!open || !formData.instructorId) return
+
       try {
         const response = await cashHandoverService.getLateTuitionStudents({ instructorId: formData.instructorId })
+
         if (mounted && response.success && response.data) {
           setLateStudents(response.data)
         } else if (mounted) {
@@ -159,7 +166,8 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
     }
 
     loadLateStudents()
-    return () => { mounted = false }
+    
+return () => { mounted = false }
   }, [open, formData.instructorId])
 
   const totalDeductionAmount = useMemo(
@@ -205,41 +213,57 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
 
   const getValidDeductions = (): CreateDeductionRequest[] | null => {
     const validRows: CreateDeductionRequest[] = []
+
     for (const item of deductions) {
       const amount = Number(item.amount)
+
       if (!item.description.trim() || amount <= 0) {
         showNotification('Khoản trừ phải có mô tả và số tiền hợp lệ.', 'error')
-        return null
+        
+return null
       }
+
       validRows.push({ description: item.description.trim(), amount })
     }
-    return validRows
+
+    
+return validRows
   }
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
+
     if (!formData.instructorId) {
       showNotification('Vui lòng chọn người bàn giao.', 'error')
-      return
+      
+return
     }
+
     if (collections.length === 0 || totalAvailableToHandover <= 0) {
       showNotification('Hiện không có lớp nào còn tiền để bàn giao.', 'warning')
-      return
+      
+return
     }
+
     const validDeductions = getValidDeductions()
+
     if (validDeductions === null) return
 
     try {
       setSaving(true)
+
       const response = await cashHandoverService.createCashHandover({
         instructorId: formData.instructorId,
         notes: formData.notes.trim() || undefined,
         deductions: validDeductions.length > 0 ? validDeductions : undefined
       })
+
       if (!response.success || !response.data) {
         showNotification(response.message || 'Không thể tạo phiếu bàn giao.', 'error')
-        return
+        
+return
       }
+
       setData(prev => [response.data!, ...prev])
       showNotification('Tạo phiếu bàn giao tiền thành công.', 'success')
       resetAndClose()
@@ -255,10 +279,12 @@ const AddCashHandoverDrawer = ({ open, handleClose, setData, presetInstructorId 
     setSelectedClassName(className)
     setInvoiceListOpen(true)
     setLoadingInvoices(true)
+
     try {
       const response = formData.instructorId
         ? await financeService.getClassInvoices(formData.instructorId, classId)
         : await financeService.getMyClassInvoices(classId)
+
       if (response.success && response.data) {
         setClassInvoices(response.data)
       } else {

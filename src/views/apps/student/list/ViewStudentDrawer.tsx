@@ -135,7 +135,7 @@ const ViewStudentDrawer = ({ open, onClose, student, onEdit, onSuspend, onResume
   const [attendanceTotalRecords, setAttendanceTotalRecords] = useState(0)
   const [examHistory, setExamHistory] = useState<ExamHistoryType[]>([])
   const [oneTimeFeeStatuses, setOneTimeFeeStatuses] = useState<StudentOneTimeFeeStatusType[]>([])
-  const [pendingOneTimeFees, setPendingOneTimeFees] = useState<OneTimeFeeOptionType[]>([])
+  const [, setPendingOneTimeFees] = useState<OneTimeFeeOptionType[]>([])
   const [loadingEnrollments, setLoadingEnrollments] = useState(false)
   const [loadingPayments, setLoadingPayments] = useState(false)
   const [loadingAttendance, setLoadingAttendance] = useState(false)
@@ -143,7 +143,7 @@ const ViewStudentDrawer = ({ open, onClose, student, onEdit, onSuspend, onResume
   const [leaveRecords, setLeaveRecords] = useState<StudentLeaveRecordType[]>([])
   const [loadingLeaveRecords, setLoadingLeaveRecords] = useState(false)
   const [loadingOneTimeFees, setLoadingOneTimeFees] = useState(false)
-  const [loadingPendingOneTimeFees, setLoadingPendingOneTimeFees] = useState(false)
+  const [, setLoadingPendingOneTimeFees] = useState(false)
   const [zaloModalOpen, setZaloModalOpen] = useState(false)
 
   const [transferDialogOpen, setTransferDialogOpen] = useState(false)
@@ -417,25 +417,6 @@ return
       studentId: activeStudent.id,
       studentName: activeStudent.fullName,
       initialMode: 'blank'
-    })
-
-    onClose()
-    router.push(`/apps/invoice/add?draft=${draftKey}`)
-  }
-
-  const handleOpenOneTimeFeeInvoice = () => {
-    if (!activeStudent?.id) return
-
-    const firstClass = activeStudentClasses[0] || studentClasses[0] || enrollments[0]
-    const classId = firstClass?.classId
-    const className = firstClass?.className
-
-    const draftKey = savePaymentInvoiceDraft({
-      classId,
-      className,
-      studentId: activeStudent.id,
-      studentName: activeStudent.fullName,
-      initialMode: 'one-time'
     })
 
     onClose()

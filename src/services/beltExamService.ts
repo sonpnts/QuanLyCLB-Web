@@ -307,6 +307,7 @@ class BeltExamService {
       const response = await apiClient.get<any>(
         `${API_ENDPOINTS.beltExams.myRegistrationList(sessionId)}?classId=${classId}`
       )
+
       const apiResponse = response.data
 
       if (!apiResponse.isSuccess) return { success: false, message: apiResponse.message }
@@ -354,6 +355,7 @@ class BeltExamService {
       const response = await apiClient.get<any>(
         `${API_ENDPOINTS.beltExams.adminView(sessionId)}?onlyPaid=${onlyPaid}`
       )
+
       const apiResponse = response.data
 
       if (!apiResponse.isSuccess) return { success: false, message: apiResponse.message }
@@ -371,6 +373,7 @@ class BeltExamService {
       const response = await apiClient.get<any>(
         `${API_ENDPOINTS.beltExams.exportList(sessionId)}?format=${format}`
       )
+
       const apiResponse = response.data
 
       if (!apiResponse.isSuccess) return { success: false, message: apiResponse.message }

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { useRouter } from 'next/navigation'
 
-import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
@@ -158,6 +157,7 @@ const DiscountedReceiptsView = () => {
     <Card>
       <CardHeader
         title='Biên lai có giảm trừ'
+
         // subheader='Mặc định hiển thị tất cả các loại giảm trừ. Bạn có thể đổi bộ lọc để xem giảm trừ thủ công, giảm trừ đã duyệt, giá combo hoặc biên lai kết hợp.'
       />
       <CardContent>

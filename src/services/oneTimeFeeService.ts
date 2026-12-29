@@ -139,4 +139,6 @@ class OneTimeFeeService {
   }
 }
 
-export default new OneTimeFeeService()
+const oneTimeFeeService = new OneTimeFeeService()
+
+export default oneTimeFeeService

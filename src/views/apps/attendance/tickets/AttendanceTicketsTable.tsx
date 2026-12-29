@@ -70,7 +70,8 @@ const DAY_OF_WEEK_NAME_MAP: Record<string, string> = {
 
 const formatDayOfWeek = (value: number | string): string => {
   if (typeof value === 'number') return DAY_OF_WEEK_MAP[value] || ''
-  return DAY_OF_WEEK_NAME_MAP[value as string] || value as string
+  
+return DAY_OF_WEEK_NAME_MAP[value as string] || value as string
 }
 
 const timeOfIso = (s?: string): string => (s || '').split('T')[1]?.substring(0, 5) || ''
@@ -97,7 +98,7 @@ const AttendanceTicketsTable = () => {
   const [adjustmentType, setAdjustmentType] = useState<AttendanceType>('MakeupCheckIn')
   const [selectedSessionIds, setSelectedSessionIds] = useState<string[]>([])
   const [reason, setReason] = useState('')
-  const [notes, setNotes] = useState('')
+  const [notes] = useState('')
   const [approvalNotes, setApprovalNotes] = useState('')
   const reasonRef = useRef<HTMLDivElement>(null)
 
@@ -129,6 +130,7 @@ const AttendanceTicketsTable = () => {
       if (filterStatus) params.status = filterStatus
 
       let response
+
       if (isAdmin) {
         response = await attendanceAdjustmentService.getAllAdjustments(params)
       } else {
@@ -157,7 +159,9 @@ const AttendanceTicketsTable = () => {
   // Khóa nhận diện 1 lượt chấm công: ngày + giờ:phút check-in
   const makeupSessionKey = (dateTimeStr?: string) => {
     const parts = (dateTimeStr || '').split('T')
-    return `${parts[0] || ''}_${(parts[1] || '').substring(0, 5)}`
+
+    
+return `${parts[0] || ''}_${(parts[1] || '').substring(0, 5)}`
   }
 
   const missedSessionKey = (classScheduleId?: string, sessionDate?: string) =>
@@ -166,6 +170,7 @@ const AttendanceTicketsTable = () => {
   const loadMakeupClasses = useCallback(async () => {
     try {
       const classRes = await classService.getClassLookup({ isActive: true, pageSize: 1000 })
+
       if (classRes.success && classRes.data) {
         setAllClasses(classRes.data.map(c => ({ id: c.id, code: c.code, name: c.name })))
       } else {
@@ -182,6 +187,7 @@ const AttendanceTicketsTable = () => {
       setLoadingOptions(true)
 
       const periodResponse = await attendanceService.getPayrollPeriod({ month: createMonth, year: createYear })
+
       if (periodResponse.success && periodResponse.data) {
         setPayrollPeriod(periodResponse.data)
         const fromDate = periodResponse.data.fromDate
@@ -194,6 +200,7 @@ const AttendanceTicketsTable = () => {
 
         // Loại trừ theo từng lượt chấm công (ngày + giờ vào), không phải theo ngày
         const existingKeys = new Set<string>()
+
         if (adjRes.success && adjRes.data?.items) {
           for (const a of adjRes.data.items) {
             if (a.adjustmentType === 'MakeupCheckIn' && (a.status === 'Pending' || a.status === 'Approved')) {
@@ -205,6 +212,7 @@ const AttendanceTicketsTable = () => {
         if (sessionRes.success && sessionRes.data) {
           const filtered = sessionRes.data.filter((s: any) =>
             !s.classId && !existingKeys.has(makeupSessionKey(s.checkInAt)))
+
           setValidSessions(filtered)
         } else {
           setValidSessions([])
@@ -236,6 +244,7 @@ const AttendanceTicketsTable = () => {
 
       // Loại trừ theo từng buổi học (lịch học + ngày), không phải theo ngày
       const existingKeys = new Set<string>()
+
       if (adjRes.success && adjRes.data?.items) {
         for (const a of adjRes.data.items) {
           if (a.adjustmentType === 'CheckIn' && (a.status === 'Pending' || a.status === 'Approved')) {
@@ -247,8 +256,10 @@ const AttendanceTicketsTable = () => {
       if (sessionRes.success && sessionRes.data) {
         const available = sessionRes.data.filter((s: any) => {
           if (s.hasExistingAdjustment) return false
-          return !existingKeys.has(missedSessionKey(s.classScheduleId, s.sessionDate))
+          
+return !existingKeys.has(missedSessionKey(s.classScheduleId, s.sessionDate))
         })
+
         setMissedSessions(available)
       } else {
         setMissedSessions([])
@@ -269,6 +280,7 @@ const AttendanceTicketsTable = () => {
       } else if (adjustmentType === 'CheckIn') {
         loadMissedSessions()
       }
+
       setFilterMissedClassId('')
       setSelectedSessionIds([])
       setSelectedMakeupClassId('')
@@ -277,33 +289,40 @@ const AttendanceTicketsTable = () => {
 
   const uniqueMissedClasses = useMemo(() => {
     const map = new Map<string, { classId: string; className: string; classCode: string }>()
+
     for (const s of missedSessions) {
       if (!map.has(s.classId)) map.set(s.classId, { classId: s.classId, className: s.className, classCode: s.classCode })
     }
-    return Array.from(map.values())
+
+    
+return Array.from(map.values())
   }, [missedSessions])
 
   const filteredMissedSessions = useMemo(() => {
     if (!filterMissedClassId) return missedSessions
-    return missedSessions.filter(s => s.classId === filterMissedClassId)
+    
+return missedSessions.filter(s => s.classId === filterMissedClassId)
   }, [missedSessions, filterMissedClassId])
 
   const handleCreateAdjustment = async () => {
     if (selectedSessionIds.length === 0) {
       showNotification('Vui lòng chọn ít nhất một buổi học.', 'error')
-      return
+      
+return
     }
 
     if (adjustmentType === 'MakeupCheckIn' && !selectedMakeupClassId) {
       showNotification('Vui lòng chọn lớp nhận công cho phiếu dạy thay / dạy bù.', 'warning')
-      return
+      
+return
     }
 
     if (adjustmentType === 'CheckIn' && !reason.trim()) {
       showNotification('Vui lòng nhập lý do.', 'warning')
       reasonRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       reasonRef.current?.querySelector('textarea')?.focus()
-      return
+      
+return
     }
 
     try {
@@ -322,6 +341,7 @@ const AttendanceTicketsTable = () => {
 
         if (adjustmentType === 'MakeupCheckIn') {
           const session = validSessions.find(s => s.id === sessionId)
+
           if (session) {
             createData = {
               ...createData,
@@ -333,6 +353,7 @@ const AttendanceTicketsTable = () => {
           }
         } else {
           const session = missedSessions.find(s => `${s.classScheduleId}_${s.sessionDate}` === sessionId)
+
           if (session) {
             createData = {
               ...createData,
@@ -344,14 +365,17 @@ const AttendanceTicketsTable = () => {
         }
 
         const response = await attendanceAdjustmentService.create(createData)
+
         if (response.success) {
           successCount++
         } else {
           failCount++
           const errorMsg = response.message || 'Lỗi không xác định'
+
           const sessionLabel = adjustmentType === 'MakeupCheckIn'
             ? `Buổi ${createData.adjustmentDate || ''}`
             : `Buổi ${createData.adjustmentDate || ''}`
+
           errors.push(`${sessionLabel}: ${errorMsg}`)
         }
       }
@@ -363,12 +387,15 @@ const AttendanceTicketsTable = () => {
       } else {
         showNotification(`Thành công: ${successCount}, Thất bại: ${failCount}. Chi tiết: ${errors.join('; ')}`, 'warning')
       }
+
       setSelectedSessionIds([])
+
       if (adjustmentType === 'MakeupCheckIn') {
         await loadValidSessions()
       } else {
         await loadMissedSessions()
       }
+
       loadAdjustments()
     } catch (error) {
       logger.error('AttendanceTicketsTable', 'Error creating adjustment', error)
@@ -434,16 +461,6 @@ const AttendanceTicketsTable = () => {
     }
   }
 
-  const resetCreateForm = () => {
-    setAdjustmentType('MakeupCheckIn')
-    setSelectedSessionIds([])
-    setReason('')
-    setNotes('')
-    setCreateMonth(new Date().getMonth() + 1)
-    setCreateYear(new Date().getFullYear())
-    setSelectedMakeupClassId('')
-  }
-
   const getStatusLabel = (status: AdjustmentStatus) => {
     const statusMap: Record<AdjustmentStatus, { label: string; color: 'success' | 'error' | 'warning' | 'info' | 'default' }> = {
       Pending: { label: 'Chờ duyệt', color: 'warning' },
@@ -451,7 +468,9 @@ const AttendanceTicketsTable = () => {
       Rejected: { label: 'Từ chối', color: 'error' },
       Cancelled: { label: 'Đã hủy', color: 'default' }
     }
-    return statusMap[status] || { label: 'Không xác định', color: 'default' }
+
+    
+return statusMap[status] || { label: 'Không xác định', color: 'default' }
   }
 
   const getAdjustmentTypeLabel = (type: AttendanceType) => {
@@ -461,7 +480,9 @@ const AttendanceTicketsTable = () => {
       MakeupCheckIn: 'Dạy thay / Dạy bù (Vào)',
       MakeupCheckOut: 'Dạy thay / Dạy bù (Ra)'
     }
-    return typeMap[type] || type
+
+    
+return typeMap[type] || type
   }
 
   const handleChangePage = (event: unknown, newPage: number) => {
@@ -881,7 +902,9 @@ const AttendanceTicketsTable = () => {
                     <TableBody>
                       {filteredMissedSessions.map(session => {
                         const sessionKey = `${session.classScheduleId}_${session.sessionDate}`
-                        return (
+
+                        
+return (
                           <TableRow
                             key={sessionKey}
                             hover

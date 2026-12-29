@@ -60,7 +60,8 @@ class CronJobLogService {
       }
     } catch (error: any) {
       logger.error('CronJobLogService', 'getCronJobLogs', error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 
@@ -88,9 +89,12 @@ class CronJobLogService {
       }
     } catch (error: any) {
       logger.error('CronJobLogService', action, error)
-      return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
+      
+return { success: false, message: error?.response?.data?.message || 'Lỗi kết nối máy chủ' }
     }
   }
 }
 
-export default new CronJobLogService()
+const cronJobLogService = new CronJobLogService()
+
+export default cronJobLogService

@@ -31,7 +31,7 @@ import EditBeltLevelDrawer from './EditBeltLevelDrawer'
 import beltLevelService from '@/services/beltLevelService'
 
 import { useNotification } from '@/contexts/notificationContext'
-import useConfirmAction from '@/hooks/useConfirmAction'
+import { useConfirmAction } from '@/hooks/useConfirmAction'
 
 const columnHelper = createColumnHelper<BeltLevelType>()
 
@@ -167,6 +167,7 @@ return <Chip label={`Cấp ${order}`} size='small' color='primary' variant='tona
         )
       })
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [handleDelete, handleEdit]
   )
 

@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from 'react'
 
-import { toLocalDateString } from '@/utils/dateTime'
 
 import Alert from '@mui/material/Alert'
 import AppBar from '@mui/material/AppBar'
@@ -14,7 +13,6 @@ import Dialog from '@mui/material/Dialog'
 import Divider from '@mui/material/Divider'
 import FormControl from '@mui/material/FormControl'
 import Grid from '@mui/material/Grid2'
-import FormHelperText from '@mui/material/FormHelperText'
 import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import InputLabel from '@mui/material/InputLabel'
@@ -25,6 +23,8 @@ import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
+
+import { toLocalDateString } from '@/utils/dateTime'
 
 import { useAuth } from '@/contexts/authContext'
 import { useNotification } from '@/contexts/notificationContext'
@@ -299,6 +299,7 @@ const AddPaymentDrawer = ({ open, handleClose, setData, mode = 'normal' }: Props
     if (!open || mode !== 'replacement' || !formData.classId) return
 
     const cls = classes.find(x => x.id === formData.classId)
+
     const leadId =
       cls?.leadInstructorId ||
       cls?.instructorId ||
@@ -591,6 +592,7 @@ const AddPaymentDrawer = ({ open, handleClose, setData, mode = 'normal' }: Props
 
       // Sắp xếp theo thứ tự tháng tăng dần (tháng nhỏ trước) trước khi tạo biên lai
       const sortedTuitionMonths = [...tuitionMonths].sort((a, b) => a.year - b.year || a.month - b.month)
+
       const tuitionItems =
         formData.type === PAYMENT_TYPE_TUITION
           ? sortedTuitionMonths.map((item, index) => ({
@@ -657,6 +659,7 @@ const AddPaymentDrawer = ({ open, handleClose, setData, mode = 'normal' }: Props
       }
 
       const firstTuitionMonth = tuitionMonths[0]
+
       const response = await paymentService.createPayment({
         studentId: formData.studentId || null,
         classId: formData.classId,

@@ -259,11 +259,13 @@ return
 
       if (!response.success || !response.data) {
         showNotification(response.message || 'Xuất Excel thất bại', 'error')
-        return
+        
+return
       }
 
       const url = window.URL.createObjectURL(response.data.blob)
       const anchor = document.createElement('a')
+
       anchor.href = url
       anchor.download = response.data.fileName
       document.body.appendChild(anchor)

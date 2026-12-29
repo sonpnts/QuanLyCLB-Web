@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from 'next'
+
 import GuideView from '@/views/apps/help/help'
 
 export const metadata: Metadata = {

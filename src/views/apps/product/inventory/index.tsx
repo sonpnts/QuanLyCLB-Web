@@ -191,6 +191,7 @@ return accumulator
 
   useEffect(() => {
     void loadData()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.productId])
 
   useEffect(() => {

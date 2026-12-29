@@ -84,7 +84,9 @@ class ReportService {
 
       if ((response.status ?? 200) >= 400) {
         const errorMessage = await parseErrorMessage(response.data, fallbackMessage)
-        return { success: false, message: errorMessage }
+
+        
+return { success: false, message: errorMessage }
       }
 
       const contentDisposition = response.headers?.['content-disposition'] as string | undefined
@@ -101,7 +103,9 @@ class ReportService {
     } catch (error: any) {
       logger.error('ReportService', 'exportAllStudentsByClassExcel', error)
       const errorMessage = await parseErrorMessage(error?.response?.data, fallbackMessage)
-      return { success: false, message: errorMessage }
+
+      
+return { success: false, message: errorMessage }
     }
   }
 }

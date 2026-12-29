@@ -63,6 +63,7 @@ const TransferStudentDialog = ({ open, onClose, student, onTransferred }: Props)
 
       loadClasses()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, student])
 
   const handleSubmitTransfer = async () => {

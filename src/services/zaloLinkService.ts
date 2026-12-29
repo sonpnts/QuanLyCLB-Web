@@ -96,4 +96,6 @@ return apiList(
   }
 }
 
-export default new ZaloLinkService()
+const zaloLinkService = new ZaloLinkService()
+
+export default zaloLinkService

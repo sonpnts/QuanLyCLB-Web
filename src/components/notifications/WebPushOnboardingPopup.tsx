@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
+
 import Dialog from '@mui/material/Dialog'
 import DialogTitle from '@mui/material/DialogTitle'
 import DialogContent from '@mui/material/DialogContent'
@@ -69,6 +70,7 @@ export const WebPushOnboardingPopup: React.FC = () => {
 
     // 5. Check if already subscribed
     const isSubscribed = await checkIsDeviceSubscribed()
+
     if (isSubscribed) {
       return
     }
@@ -115,11 +117,13 @@ export const WebPushOnboardingPopup: React.FC = () => {
       setErrorMessage(
         'Trên iPhone/iPad, vui lòng làm theo hướng dẫn bên dưới để "Thêm vào Màn hình chính" trước khi bật thông báo.'
       )
-      return
+      
+return
     }
 
     try {
       const result = await subscribeDeviceToPush()
+
       if (result.success) {
         setSuccess(true)
         setTimeout(() => {
@@ -317,14 +321,14 @@ export const WebPushOnboardingPopup: React.FC = () => {
                         Hướng dẫn trên máy tính (Chrome, Edge, Firefox):
                       </Typography>
                       <div>
-                        1. Bấm nút <strong>"Bật thông báo"</strong> bên dưới.
+                        1. Bấm nút <strong>&quot;Bật thông báo&quot;</strong> bên dưới.
                       </div>
                       <div>
                         2. Trình duyệt sẽ hiển thị hộp thoại hỏi{' '}
-                        <em>"{typeof window !== 'undefined' ? window.location?.hostname || 'Website' : 'Website'} muốn gửi thông báo cho bạn"</em>.
+                        <em>&quot;{typeof window !== 'undefined' ? window.location?.hostname || 'Website' : 'Website'} muốn gửi thông báo cho bạn&quot;</em>.
                       </div>
                       <div>
-                        3. Chọn <strong>"Cho phép" (Allow)</strong> để hoàn tất.
+                        3. Chọn <strong>&quot;Cho phép&quot; (Allow)</strong> để hoàn tất.
                       </div>
                     </Box>
                   )}
@@ -343,11 +347,11 @@ export const WebPushOnboardingPopup: React.FC = () => {
                         Hướng dẫn trên điện thoại Android:
                       </Typography>
                       <div>
-                        1. Bấm nút <strong>"Bật thông báo"</strong> bên dưới.
+                        1. Bấm nút <strong>&quot;Bật thông báo&quot;</strong> bên dưới.
                       </div>
                       <div>
                         2. Khi xuất hiện thông báo xin quyền ở dưới màn hình hoặc thanh địa chỉ, bấm{' '}
-                        <strong>"Cho phép"</strong>.
+                        <strong>&quot;Cho phép&quot;</strong>.
                       </div>
                       <div>3. Không cần cài ứng dụng hay thêm vào màn hình chính.</div>
                     </Box>
@@ -374,13 +378,13 @@ export const WebPushOnboardingPopup: React.FC = () => {
                         công cụ Safari.
                       </div>
                       <div>
-                        3. Cuộn xuống và chọn <strong>"Thêm vào Màn hình chính" (Add to Home Screen)</strong>.
+                        3. Cuộn xuống và chọn <strong>&quot;Thêm vào Màn hình chính&quot; (Add to Home Screen)</strong>.
                       </div>
                       <div>
                         4. Trở về màn hình chính, mở website từ biểu tượng <strong>CMIS</strong> vừa tạo.
                       </div>
                       <div>
-                        5. Đăng nhập và bấm <strong>"Bật thông báo"</strong> để cấp quyền.
+                        5. Đăng nhập và bấm <strong>&quot;Bật thông báo&quot;</strong> để cấp quyền.
                       </div>
 
                       {/* Video hướng dẫn (YouTube Shorts - tỉ lệ dọc 9:16) */}

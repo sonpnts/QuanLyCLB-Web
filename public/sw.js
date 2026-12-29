@@ -1,6 +1,6 @@
 // CMIS - Tấn Đạt Taekwondo Service Worker for Web Push Notification
 
-self.addEventListener('install', event => {
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
@@ -24,6 +24,7 @@ self.addEventListener('push', event => {
   }
 
   const title = data.title || 'Thông báo từ CMIS';
+
   const options = {
     body: data.body || 'Bạn có thông báo mới từ câu lạc bộ.',
     icon: data.icon || '/images/logos/logo-cmis.png',
@@ -61,6 +62,7 @@ self.addEventListener('notificationclick', event => {
               if (client.url === targetUrl || client.url.endsWith(targetUrl)) {
                 return client.focus();
               }
+
               if ('navigate' in client) {
                 return client.navigate(targetUrl).then(c => c ? c.focus() : null);
               }

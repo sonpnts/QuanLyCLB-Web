@@ -4,7 +4,6 @@ import { apiClient } from '@/utils/apiClient'
 const LOCAL_STORAGE_REGISTERED_KEY = 'cmis_webpush_registered'
 const LOCAL_STORAGE_DISMISSED_AT_KEY = 'cmis_webpush_popup_dismissed_at'
 const DISMISS_SNOOZE_MS = 24 * 60 * 60 * 1000 // 24 giờ
-const SESSION_STORAGE_DISMISSED_KEY = 'cmis_webpush_popup_dismissed_session'
 
 export const isWebPushPopupEnabled = (): boolean => {
   return process.env.NEXT_PUBLIC_POPNOTIWEB === 'true'
@@ -110,7 +109,8 @@ export const registerServiceWorker = async (): Promise<ServiceWorkerRegistration
     return registration
   } catch (error) {
     console.error('Service Worker registration failed:', error)
-    return null
+    
+return null
   }
 }
 
@@ -119,10 +119,13 @@ export const getPushSubscription = async (): Promise<PushSubscription | null> =>
 
   try {
     const registration = await navigator.serviceWorker.ready
-    return await registration.pushManager.getSubscription()
+
+    
+return await registration.pushManager.getSubscription()
   } catch (error) {
     console.error('Failed to get push subscription:', error)
-    return null
+    
+return null
   }
 }
 
@@ -141,7 +144,8 @@ export const fetchVapidPublicKey = async (): Promise<string | null> => {
     return null
   } catch (error) {
     console.error('Failed to fetch VAPID public key:', error)
-    return null
+    
+return null
   }
 }
 
@@ -159,6 +163,7 @@ export const subscribeDeviceToPush = async (): Promise<{
   try {
     // 1. Request Notification Permission
     const permission = await Notification.requestPermission()
+
     if (permission !== 'granted') {
       return {
         success: false,
@@ -171,6 +176,7 @@ export const subscribeDeviceToPush = async (): Promise<{
 
     // 2. Ensure Service Worker is registered and ready
     const registration = await registerServiceWorker()
+
     if (!registration) {
       return {
         success: false,
@@ -180,6 +186,7 @@ export const subscribeDeviceToPush = async (): Promise<{
 
     // 3. Fetch VAPID Public Key
     const vapidPublicKey = await fetchVapidPublicKey()
+
     if (!vapidPublicKey) {
       return {
         success: false,
@@ -189,8 +196,10 @@ export const subscribeDeviceToPush = async (): Promise<{
 
     // 4. Create or reuse Push Subscription
     let subscription = await registration.pushManager.getSubscription()
+
     if (!subscription) {
       const convertedVapidKey = urlBase64ToUint8Array(vapidPublicKey)
+
       subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: convertedVapidKey
@@ -211,6 +220,7 @@ export const subscribeDeviceToPush = async (): Promise<{
     const p256dh = rawKey
       ? btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(rawKey))))
       : ''
+
     const auth = rawAuth
       ? btoa(String.fromCharCode.apply(null, Array.from(new Uint8Array(rawAuth))))
       : ''
@@ -247,7 +257,8 @@ export const subscribeDeviceToPush = async (): Promise<{
     }
   } catch (error: any) {
     console.error('Error during push registration:', error)
-    return {
+    
+return {
       success: false,
       message: error?.message || 'Đã xảy ra lỗi trong quá trình đăng ký thông báo.'
     }
@@ -260,6 +271,7 @@ export const unsubscribeDeviceFromPush = async (): Promise<{
 }> => {
   try {
     const subscription = await getPushSubscription()
+
     if (subscription) {
       await apiClient.delete(API_ENDPOINTS.webpush.subscriptions, {
         data: { endpoint: subscription.endpoint }
@@ -293,6 +305,7 @@ export const checkIsDeviceSubscribed = async (): Promise<boolean> => {
 
   try {
     const sub = await getPushSubscription()
+
     if (!sub) return false
 
     // Check with backend
@@ -301,6 +314,7 @@ export const checkIsDeviceSubscribed = async (): Promise<boolean> => {
     )
 
     const isSubscribed = Boolean(res.data?.data?.isSubscribed ?? res.data?.isSubscribed)
+
     if (isSubscribed) {
       localStorage.setItem(LOCAL_STORAGE_REGISTERED_KEY, 'true')
     }
@@ -317,9 +331,11 @@ export const isPopupDismissedInSession = (): boolean => {
   if (typeof window === 'undefined') return false
 
   const raw = localStorage.getItem(LOCAL_STORAGE_DISMISSED_AT_KEY)
+
   if (!raw) return false
 
   const dismissedAt = Number(raw)
+
   if (Number.isNaN(dismissedAt)) return false
 
   return Date.now() - dismissedAt < DISMISS_SNOOZE_MS

@@ -9,7 +9,6 @@ import Dialog from '@mui/material/Dialog'
 import DialogContent from '@mui/material/DialogContent'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
-import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTheme } from '@mui/material/styles'
 
 import { useNotification } from '@/contexts/notificationContext'
@@ -44,7 +43,6 @@ const StudentZaloLinkPromptDialog = ({
   onLinked
 }: Props) => {
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const { showNotification } = useNotification()
   const [verifyOpen, setVerifyOpen] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -59,13 +57,17 @@ const StudentZaloLinkPromptDialog = ({
 
   const handleConfirmLink = async (userId: string, phone: string) => {
     if (!student?.id) return
+
     try {
       setSaving(true)
       const response = await studentService.updateStudentZalo(student.id, userId, phone)
+
       if (!response.success || !response.data) {
         showNotification(response.message || 'Không thể lưu liên kết Zalo.', 'error')
-        return
+        
+return
       }
+
       showNotification('Đã cập nhật liên kết Zalo thành công!', 'success')
       onLinked?.(response.data)
       setVerifyOpen(false)

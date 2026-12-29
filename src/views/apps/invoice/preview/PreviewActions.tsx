@@ -4,14 +4,12 @@ import { useEffect, useState } from 'react'
 
 import { useRouter } from 'next/navigation'
 
-import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
 import Stack from '@mui/material/Stack'
-import Typography from '@mui/material/Typography'
 
 import { API_ENDPOINTS } from '@/constants/apiEndpoints'
 import { apiClient } from '@/utils/apiClient'
@@ -20,10 +18,6 @@ import type { InvoiceCancellationReceiptStatusType } from '@/types/apps/invoiceC
 import type { PaymentRecordType, ReceiptZnsStatusType } from '@/types/apps/paymentTypes'
 import { useNotification } from '@/contexts/notificationContext'
 import RequestCancelInvoiceDialog from '@/views/apps/invoice/shared/RequestCancelInvoiceDialog'
-import {
-  ReceiptZnsRetryButton,
-  ReceiptZnsStatusSection
-} from '@/views/apps/invoice/shared/ReceiptZnsStatusSection'
 
 type Props = {
   receiptNumber: string
@@ -34,7 +28,7 @@ type Props = {
   onRetryZns: () => void
 }
 
-const PreviewActions = ({ receiptNumber, items = [], znsStatus, znsLoading, znsRetrying, onRetryZns }: Props) => {
+const PreviewActions = ({ receiptNumber, items = [] }: Props) => {
   const router = useRouter()
   const { showNotification } = useNotification()
   const [printing, setPrinting] = useState(false)

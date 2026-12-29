@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Tabs from '@mui/material/Tabs'
@@ -8,10 +9,10 @@ import Tab from '@mui/material/Tab'
 import Card from '@mui/material/Card'
 
 import RoleGuard from '@/hocs/RoleGuard'
-import WebPushOverviewCards from '@/views/admin/web-push/WebPushOverviewCards'
-import WebPushComposeTab from '@/views/admin/web-push/WebPushComposeTab'
-import WebPushHistoryTab from '@/views/admin/web-push/WebPushHistoryTab'
-import WebPushSubscribersTab from '@/views/admin/web-push/WebPushSubscribersTab'
+import { WebPushOverviewCards } from '@/views/admin/web-push/WebPushOverviewCards'
+import { WebPushComposeTab } from '@/views/admin/web-push/WebPushComposeTab'
+import { WebPushHistoryTab } from '@/views/admin/web-push/WebPushHistoryTab'
+import { WebPushSubscribersTab } from '@/views/admin/web-push/WebPushSubscribersTab'
 
 export default function WebPushAdminPage() {
   const [activeTab, setActiveTab] = useState<'compose' | 'history' | 'subscribers'>('compose')

@@ -303,6 +303,7 @@ class StudentAttendanceService {
 
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement('a')
+
       link.href = url
       link.download = `LichSuDiemDanh_${new Date().toISOString().slice(0, 10)}.xlsx`
       document.body.appendChild(link)
@@ -313,7 +314,8 @@ class StudentAttendanceService {
       return true
     } catch (error) {
       logger.error('StudentAttendanceService', 'exportSessionLogs', error)
-      return false
+      
+return false
     }
   }
 }
